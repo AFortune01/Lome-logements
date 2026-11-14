@@ -93,28 +93,28 @@ define(['./workbox-7e5eb42b'], (function (workbox) { 'use strict';
     "revision": "fb70a04d8d77e6f0a090f4f398b2cbc3"
   }, {
     "url": "a-propos.html",
-    "revision": "4738e9ab12c2b30e9010c76805c05020"
+    "revision": "bdb47ef237f01c46e6998f3b49e6e9fd"
   }, {
     "url": "guide-locataire.html",
-    "revision": "353668b1eb92375057edc28309e25d48"
+    "revision": "cbe1fbbf1cede2929ebbf98ab5b6cb40"
   }, {
     "url": "guide-agent.html",
-    "revision": "2d0622dcb46be8db8b406e3f2abcf4f7"
+    "revision": "1240f32a8b8ae8f1978656162a1712e4"
   }, {
     "url": "conditions.html",
-    "revision": "ac20ae864b5f37ff509c897cbb502c3a"
+    "revision": "5356850b548df5db890f7966ee6fee53"
   }, {
     "url": "confidentialite.html",
-    "revision": "d97260a3a9a2a44a845097b149f4b268"
+    "revision": "31e366839914b78a98a075ffd9ea5844"
   }, {
     "url": "suppression-donnees.html",
-    "revision": "9486f247d513f888e0b1c1da64034906"
+    "revision": "072f5db5493357171093e5e90627c6bc"
   }, {
     "url": "faq.html",
-    "revision": "d2556e328417d5bb76e2eca9c68ef919"
+    "revision": "89e75c84f0b95ed159b27692002720c3"
   }, {
     "url": "contact.html",
-    "revision": "d20d3f42714e610e06549319769efb03"
+    "revision": "f20ecc4cf7a31f13c1bd402acfd6bcfb"
   }, {
     "url": "favicon-48x48.png",
     "revision": "3e2d792d7d15fbc33bab9ffe99710f04"
@@ -125,14 +125,17 @@ define(['./workbox-7e5eb42b'], (function (workbox) { 'use strict';
     "url": "favicon-192x192.png",
     "revision": "b35db618bd2a11d99049dedf9f325793"
   }, {
+    "url": "nav-fix.js",
+    "revision": "70ec70d5a14d421002361e4cee072139"
+  }, {
     "url": "index.html",
-    "revision": "95699d9eaf36e55d3df1b158704d7191"
+    "revision": "a7ec9ac4c0ca451c4bca76060c90e47f"
   }, {
     "url": "index-pnSFC0dR.css",
     "revision": "c773adbaf0dc9b7c6136c520d6772f43"
   }, {
     "url": "index-7raqvtTx.js",
-    "revision": "a3bdf778a0d7f31c45c8249a16652502"
+    "revision": "334c81b1ba0390e76a7394887b92e6d0"
   }, {
     "url": "icon.svg",
     "revision": "a873a78047c356d8347b3b8ec4c3ca7c"

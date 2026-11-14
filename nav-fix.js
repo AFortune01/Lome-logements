@@ -1,0 +1,43 @@
+/* Lomé-Logements : arriver en haut d'une page, et retrouver sa place au retour */
+(function () {
+  var html = document.documentElement;
+  try { if ('scrollRestoration' in history) history.scrollRestoration = 'manual'; } catch (e) {}
+  function key() { return 'lome_scroll_v1:' + location.pathname + location.search; }
+  function jump(y) {
+    var prev = html.style.scrollBehavior;
+    html.style.scrollBehavior = 'auto';
+    window.scrollTo(0, y);
+    html.style.scrollBehavior = prev;
+  }
+  function save() { try { sessionStorage.setItem(key(), String(Math.round(window.scrollY || 0))); } catch (e) {} }
+  var timer;
+  window.addEventListener('scroll', function () { clearTimeout(timer); timer = setTimeout(save, 120); }, { passive: true });
+  window.addEventListener('pagehide', save);
+  document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'hidden') save(); });
+
+  var nav = {};
+  try { nav = (performance.getEntriesByType('navigation') || [])[0] || {}; } catch (e) {}
+  var restore = nav.type === 'back_forward' || nav.type === 'reload';
+  var target = 0;
+  if (restore) { try { target = parseInt(sessionStorage.getItem(key()) || '0', 10) || 0; } catch (e) {} }
+
+  var cancelled = false;
+  ['touchstart', 'wheel', 'keydown', 'mousedown'].forEach(function (ev) {
+    window.addEventListener(ev, function () { cancelled = true; }, { passive: true, once: true });
+  });
+
+  if (target > 0) {
+    var tries = 0;
+    (function step() {
+      if (cancelled) return;
+      var max = Math.max(0, html.scrollHeight - window.innerHeight);
+      if (target <= max + 2 || tries >= 50) { jump(Math.min(target, max)); return; }
+      tries++;
+      setTimeout(step, 100);
+    })();
+  } else if (!restore && !location.hash) {
+    jump(0);
+    document.addEventListener('DOMContentLoaded', function () { if (!cancelled) jump(0); });
+    window.addEventListener('load', function () { if (!cancelled) jump(0); });
+  }
+})();
