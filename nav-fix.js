@@ -31,7 +31,7 @@
     (function step() {
       if (cancelled) return;
       var max = Math.max(0, html.scrollHeight - window.innerHeight);
-      if (target <= max + 2 || tries >= 50) { jump(Math.min(target, max)); return; }
+      if (target <= max + 2 || tries >= 80) { jump(Math.min(target, max)); return; }
       tries++;
       setTimeout(step, 100);
     })();
@@ -41,3 +41,15 @@
     window.addEventListener('load', function () { if (!cancelled) jump(0); });
   }
 })();
+
+// Sauvegarder la position juste avant d'ouvrir un lien du site (À propos, Confidentialité...)
+document.addEventListener('click', function (e) {
+  var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+  if (!a) return;
+  try { sessionStorage.setItem(key(), String(Math.round(window.scrollY || 0))); } catch (x) {}
+  // Bouton « ← Site » des pages d'information : revenir réellement en arrière (même endroit)
+  if (a.classList.contains('back') && document.referrer && document.referrer.indexOf(location.origin) === 0 && history.length > 1) {
+    e.preventDefault();
+    history.back();
+  }
+}, true);
