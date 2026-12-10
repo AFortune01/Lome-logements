@@ -1,0 +1,11 @@
+MISE À JOUR V28 — NAVIGATION UNIFIÉE
+
+- Suppression du bouton flottant « Espace agent » en haut de l'écran.
+- Suppression de la page autonome /espace-agent.html qui créait une deuxième entrée.
+- Le bouton du menu inférieur qui ouvrait déjà le formulaire commun reste le point d'accès unique.
+- Son libellé devient « Espace Pro », qui englobe propriétaires, démarcheurs et agents.
+- Le titre accessible précise : « Espace Propriétaires, Agents & Démarcheurs ».
+- Les formulaires et mécanismes d'inscription existants dans l'application n'ont pas été remplacés.
+- Le service worker a été actualisé pour prendre en compte les fichiers modifiés.
+
+Déployer cette archive à la racine du site public, après avoir conservé une copie de l'ancienne version.
