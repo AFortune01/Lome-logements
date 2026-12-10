@@ -1,0 +1,16 @@
+LOMÉ-LOGEMENTS — PACK SITE PUBLIC V27
+=====================================
+
+Publier le contenu de cette archive à la racine du site public Cloudflare Pages, en remplaçant
+les fichiers de la version précédente.
+
+Ajouts et corrections :
+- Accès direct « Espace agent » visible sur le site.
+- Nouvelle page /espace-agent.html : connexion, suivi des annonces et demandes de modification.
+- Tarifs standard et vedette principaux reliés aux réglages administrateur du serveur.
+- Service worker mis à jour pour charger les fichiers modifiés et mettre en cache l'espace agent.
+
+IMPORTANT
+Le serveur Google Apps Script doit d'abord être mis à jour avec Code-V5.gs fourni dans le ZIP
+administrateur. Sans cette mise à jour, les nouveaux services de l'espace agent ne fonctionneront pas.
+Consulter le fichier LISEZ-MOI-ADMIN.txt du ZIP administrateur pour les étapes complètes.

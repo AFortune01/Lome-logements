@@ -77,6 +77,9 @@ define(['./workbox-7e5eb42b'], (function (workbox) { 'use strict';
    * See https://goo.gl/S9QRab
    */
   workbox.precacheAndRoute([{
+    "url": "espace-agent.html",
+    "revision": "d12962503026dda837ffe463c55f1b87"
+  }, {
     "url": "registerSW.js",
     "revision": "1872c500de691dce40960bb85481de07"
   }, {
@@ -126,7 +129,7 @@ define(['./workbox-7e5eb42b'], (function (workbox) { 'use strict';
     "revision": "b35db618bd2a11d99049dedf9f325793"
   }, {
     "url": "nav-fix.js",
-    "revision": "09ba803ff34a7292a623311fb06c8e96"
+    "revision": "98e95ea69c98a0ee661030980af24147"
   }, {
     "url": "index.html",
     "revision": "546193d421c1cb7e8656a625ef6caa8f"
@@ -135,7 +138,7 @@ define(['./workbox-7e5eb42b'], (function (workbox) { 'use strict';
     "revision": "c773adbaf0dc9b7c6136c520d6772f43"
   }, {
     "url": "index-V26lome.js",
-    "revision": "29306c40f102e2f0b9429994c1654e5f"
+    "revision": "63faeb54908e1b37cff672b1fcf6409f"
   }, {
     "url": "icon.svg",
     "revision": "a873a78047c356d8347b3b8ec4c3ca7c"
@@ -177,6 +180,6 @@ define(['./workbox-7e5eb42b'], (function (workbox) { 'use strict';
     "revision": "80a41aaed025a4f3aa6aae858cf3c51d"
   }], {});
   workbox.cleanupOutdatedCaches();
-  workbox.registerRoute(new workbox.NavigationRoute(workbox.createHandlerBoundToURL("index.html"), {denylist: [/^\/(a-propos|faq|guide-locataire|guide-agent|contact|conditions|confidentialite|suppression-donnees)(\.html)?$/]}));
+  workbox.registerRoute(new workbox.NavigationRoute(workbox.createHandlerBoundToURL("index.html"), {denylist: [/^\/(a-propos|faq|guide-locataire|guide-agent|contact|conditions|confidentialite|suppression-donnees|espace-agent)(\.html)?$/]}));
 
 }));

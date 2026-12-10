@@ -53,3 +53,6 @@ document.addEventListener('click', function (e) {
     history.back();
   }
 }, true);
+
+// Accès direct et visible à l'espace personnel des agents/propriétaires.
+(function(){function add(){if(document.getElementById("lome-agent-access"))return;var a=document.createElement("a");a.id="lome-agent-access";a.href="/espace-agent.html";a.textContent="Espace agent";a.setAttribute("aria-label","Ouvrir mon espace personnel agent");a.style.cssText="position:fixed;right:12px;top:12px;z-index:99999;background:#D4AF37;color:#071b36;padding:9px 13px;border-radius:22px;font:700 13px Arial;text-decoration:none;box-shadow:0 3px 12px #0003";document.body.appendChild(a)}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",add);else add();})();
