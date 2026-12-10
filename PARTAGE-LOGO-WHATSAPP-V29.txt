@@ -1,0 +1,7 @@
+MISE À JOUR V29 — PARTAGE DU SITE AVEC LOGO
+
+Le bouton « Partager sur WhatsApp » tente maintenant de joindre le logo officiel (fichier image) avec le texte de présentation et le lien du site via le partage natif Android.
+Si le navigateur ou l'application cible ne prend pas en charge le partage de fichiers, le site revient au partage WhatsApp du texte et du lien.
+Les métadonnées Open Graph statiques du site public indiquent également le logo comme image d'aperçu pour les liens.
+
+IMPORTANT : publier cette archive complète à la racine de Cloudflare Pages. Après publication, tester depuis un téléphone Android en choisissant WhatsApp dans le menu de partage. La prévisualisation d'un lien dans WhatsApp peut être mise en cache par WhatsApp ; l'envoi du logo comme pièce jointe image est la méthode prévue pour qu'il soit visible dans le message.
