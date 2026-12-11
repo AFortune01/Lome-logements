@@ -1,0 +1,9 @@
+PARTAGE WHATSAPP V30
+
+Le bouton de partage WhatsApp transmet désormais le texte et l'URL du site, sans joindre le logo
+comme pièce jointe. WhatsApp peut alors générer sa carte de prévisualisation à partir des balises
+Open Graph présentes dans index.html. Le logo de cette carte et son aperçu de lien ouvrent le site.
+La ligne URL reste aussi présente dans le texte et est cliquable.
+
+Note : une image envoyée comme simple pièce jointe WhatsApp ne peut pas elle-même porter un lien
+cliquable. Le partage par URL avec aperçu Open Graph est le mécanisme prévu pour ce comportement.
