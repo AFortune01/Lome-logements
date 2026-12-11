@@ -1,0 +1,6 @@
+SITE PUBLIC V31
+
+- Champ « Quartier principal à Lomé » vide par défaut à l'ouverture du formulaire d'inscription.
+- Aperçu social Open Graph/Twitter remplacé par une image de partage 1200x630 qui contient le logo fourni sans modification interne, avec le nom et le lien du site.
+- Le bouton de partage envoie une URL versionnée ?partage=31 afin de forcer une nouvelle récupération des métadonnées par les plateformes.
+- Le lien partagé reste cliquable. Le logo fait partie de la carte d'aperçu, pas d'une image jointe indépendante.
