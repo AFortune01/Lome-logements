@@ -1,4 +1,10 @@
-LOMÉ-LOGEMENTS — PACK SITE PUBLIC V27
+LOME-LOGEMENTS — DOCUMENTATION REGROUPÉE
+Les notes ci-dessous sont conservées intégralement et regroupées dans ce fichier pour réduire le nombre de fichiers du ZIP. Les fichiers de fonctionnement du site et les images ne sont pas modifiés. Pour le déploiement, utilisez les fichiers réels de cette archive et le code serveur CM fourni séparément. Certaines notes plus anciennes décrivent des versions antérieures.
+
+==============================================================================
+SOURCE : LISEZ-MOI-PUBLIC.txt
+==============================================================================
+LOMÉ-LOGEMENTS — PACK SITE PUBLIC V32
 =====================================
 
 Publier le contenu de cette archive à la racine du site public Cloudflare Pages, en remplaçant
@@ -14,3 +20,101 @@ IMPORTANT
 Le serveur Google Apps Script doit d'abord être mis à jour avec Code-V5.gs fourni dans le ZIP
 administrateur. Sans cette mise à jour, les nouveaux services de l'espace agent ne fonctionneront pas.
 Consulter le fichier LISEZ-MOI-ADMIN.txt du ZIP administrateur pour les étapes complètes.
+
+
+CORRECTION D'INSCRIPTION V32
+- Le formulaire demande séparément le prénom et le nom de famille.
+- Le nom de famille doit contenir au moins 3 caractères.
+- Le nom de l'agence est facultatif.
+- Le nom complet enregistré est construit automatiquement à partir du prénom et du nom.
+- Le fichier JavaScript modifié garde son nom de fichier afin de préserver le chargement de l'application; la révision du service worker a été actualisée.
+
+Le serveur doit également être mis à jour avec CODE-SERVEUR-CM.gs avant les essais d'inscription.
+
+
+==============================================================================
+SOURCE : PARTAGE-WHATSAPP-V30.txt
+==============================================================================
+PARTAGE WHATSAPP V30
+
+Le bouton de partage WhatsApp transmet désormais le texte et l'URL du site, sans joindre le logo
+comme pièce jointe. WhatsApp peut alors générer sa carte de prévisualisation à partir des balises
+Open Graph présentes dans index.html. Le logo de cette carte et son aperçu de lien ouvrent le site.
+La ligne URL reste aussi présente dans le texte et est cliquable.
+
+Note : une image envoyée comme simple pièce jointe WhatsApp ne peut pas elle-même porter un lien
+cliquable. Le partage par URL avec aperçu Open Graph est le mécanisme prévu pour ce comportement.
+
+
+==============================================================================
+SOURCE : VERIFICATION-PUBLIC-V31.txt
+==============================================================================
+LOMÉ-LOGEMENTS — SITE PUBLIC V31
+
+Le dossier conserve les fichiers publics fournis. Vérifications locales :
+- index.html contient les balises Open Graph et Twitter pointant vers partage-lome-logements-v31.jpg (1200 × 630).
+- Le visuel de partage utilise le logo fourni dans un cadre sans retouche du fichier logo source.
+- Le formulaire « Quartier principal à Lomé » utilise une valeur initiale vide.
+
+Rappel : WhatsApp, Facebook, Telegram et d’autres services peuvent afficher un aperçu de lien selon leurs robots et leurs caches. Instagram ne garantit pas une carte d’aperçu cliquable dans les publications/captions. Après mise en ligne, tester le lien depuis plusieurs applications.
+
+
+==============================================================================
+SOURCE : CORRECTION-PARTAGE-ET-INSCRIPTION-V31.txt
+==============================================================================
+SITE PUBLIC V31
+
+- Champ « Quartier principal à Lomé » vide par défaut à l'ouverture du formulaire d'inscription.
+- Aperçu social Open Graph/Twitter remplacé par une image de partage 1200x630 qui contient le logo fourni sans modification interne, avec le nom et le lien du site.
+- Le bouton de partage envoie une URL versionnée ?partage=31 afin de forcer une nouvelle récupération des métadonnées par les plateformes.
+- Le lien partagé reste cliquable. Le logo fait partie de la carte d'aperçu, pas d'une image jointe indépendante.
+
+
+==============================================================================
+SOURCE : PARTAGE-LOGO-WHATSAPP-V29.txt
+==============================================================================
+MISE À JOUR V29 — PARTAGE DU SITE AVEC LOGO
+
+Le bouton « Partager sur WhatsApp » tente maintenant de joindre le logo officiel (fichier image) avec le texte de présentation et le lien du site via le partage natif Android.
+Si le navigateur ou l'application cible ne prend pas en charge le partage de fichiers, le site revient au partage WhatsApp du texte et du lien.
+Les métadonnées Open Graph statiques du site public indiquent également le logo comme image d'aperçu pour les liens.
+
+IMPORTANT : publier cette archive complète à la racine de Cloudflare Pages. Après publication, tester depuis un téléphone Android en choisissant WhatsApp dans le menu de partage. La prévisualisation d'un lien dans WhatsApp peut être mise en cache par WhatsApp ; l'envoi du logo comme pièce jointe image est la méthode prévue pour qu'il soit visible dans le message.
+
+
+==============================================================================
+SOURCE : VERIFICATION-PUBLIC-V32.txt
+==============================================================================
+LOMÉ-LOGEMENTS — SITE PUBLIC V32
+
+Base : archive publique V31 fournie par l'utilisateur. Les fichiers et médias d'origine sont conservés.
+Correction appliquée :
+- Prénom obligatoire.
+- Nom de famille obligatoire, minimum 3 caractères.
+- Nom de l'agence facultatif.
+- Validation côté formulaire et transmission des trois champs au serveur.
+- Nom complet construit automatiquement.
+- Révision du service worker mise à jour pour recharger le bundle modifié.
+
+Contrôles locaux effectués :
+- Syntaxe JavaScript du bundle : valide avec Node.js.
+- Présence des trois champs et de la validation : vérifiée.
+- Le serveur Apps Script doit être remplacé par CODE-SERVEUR-CM.gs et redéployé séparément.
+- Aucune connexion à Cloudflare Pages ni à la base Google Sheets n'a été effectuée : la mise en ligne et les tests réels restent à faire.
+
+
+==============================================================================
+SOURCE : MODIFICATION-NAVIGATION.txt
+==============================================================================
+MISE À JOUR V28 — NAVIGATION UNIFIÉE
+
+- Suppression du bouton flottant « Espace agent » en haut de l'écran.
+- Suppression de la page autonome /espace-agent.html qui créait une deuxième entrée.
+- Le bouton du menu inférieur qui ouvrait déjà le formulaire commun reste le point d'accès unique.
+- Son libellé devient « Espace Pro », qui englobe propriétaires, démarcheurs et agents.
+- Le titre accessible précise : « Espace Propriétaires, Agents & Démarcheurs ».
+- Les formulaires et mécanismes d'inscription existants dans l'application n'ont pas été remplacés.
+- Le service worker a été actualisé pour prendre en compte les fichiers modifiés.
+
+Déployer cette archive à la racine du site public, après avoir conservé une copie de l'ancienne version.
+
