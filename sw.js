@@ -129,16 +129,13 @@ define(['./workbox-7e5eb42b'], (function (workbox) { 'use strict';
     "revision": "09ba803ff34a7292a623311fb06c8e96"
   }, {
     "url": "index.html",
-    "revision": "e9852196e50501d90c2f9edb7e65aaa1"
+    "revision": "088fc8b5e759ae1dd9b1125b841c5d3c"
   }, {
     "url": "index-LLP34.css",
     "revision": "2d847606a809b3d19f8b3e93933dcb22"
   }, {
     "url": "index-V34lome.js",
-    "revision": "83ed6f652f30dc6bff6e34c20c132dd6"
-  }, {
-    "url": "icon.svg",
-    "revision": "a873a78047c356d8347b3b8ec4c3ca7c"
+    "revision": "d431bdccf6ea2928a83b0331f2dcf9d4"
   }, {
     "url": "favicon.ico",
     "revision": "afeb3fafff32b07499ad39cab88182e2"
@@ -151,9 +148,6 @@ define(['./workbox-7e5eb42b'], (function (workbox) { 'use strict';
   }, {
     "url": "favicon.ico",
     "revision": "afeb3fafff32b07499ad39cab88182e2"
-  }, {
-    "url": "icon.svg",
-    "revision": "a873a78047c356d8347b3b8ec4c3ca7c"
   }, {
     "url": "logo-lome-logement.png",
     "revision": "fb70a04d8d77e6f0a090f4f398b2cbc3"
