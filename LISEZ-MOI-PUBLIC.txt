@@ -1,3 +1,5 @@
+V34 (13/12/2026) : (1) « Nom de famille » sans mention des 3 caractères (règle gardée en arrière-plan) ; (2) messages d'erreur : « Veuillez bien renseigner votre nom de famille. » ; (3) bouton Paiements T-Money/Flooz retiré du bas de page, gros bouton « Publier une annonce » doré qui clignote.
+
 LOME-LOGEMENTS — DOCUMENTATION REGROUPÉE
 Les notes ci-dessous sont conservées intégralement et regroupées dans ce fichier pour réduire le nombre de fichiers du ZIP. Les fichiers de fonctionnement du site et les images ne sont pas modifiés. Pour le déploiement, utilisez les fichiers réels de cette archive et le code serveur CM fourni séparément. Certaines notes plus anciennes décrivent des versions antérieures.
 
