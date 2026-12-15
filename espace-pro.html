@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Mon espace privé – LOMÉ-LOGEMENTS</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0B3B70">
+<link rel="icon" href="/favicon-96x96.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<style>
+:root{--bg:#0b1220;--card:#131c2e;--card2:#1a2540;--line:#27344f;--tx:#e8eefc;--mut:#93a3c0;--gold:#C69214;--gold2:#F7CF5A;--blue:#0B3B70;--ok:#22c55e;--warn:#f59e0b;--bad:#ef4444;--info:#60a5fa}
+*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;-webkit-text-size-adjust:100%}
+body{padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+.wrap{max-width:720px;margin:0 auto;padding:14px 14px 90px}
+header.top{background:linear-gradient(135deg,#0B3B70,#082a52);padding:12px 14px;display:flex;align-items:center;gap:12px;position:sticky;top:0;z-index:20;border-bottom:2px solid var(--gold)}
+header.top img{width:44px;height:44px;border-radius:10px;background:#fff;padding:2px}
+header.top .t{flex:1;min-width:0}header.top b{display:block;font-size:15px;line-height:1.2;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}header.top small{color:#bcd1f0;font-size:12px}
+h1{font-size:20px;margin:6px 0 10px}h2{font-size:17px;margin:16px 0 8px}h3{font-size:15px;margin:12px 0 6px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin:10px 0}
+.btn{appearance:none;border:0;border-radius:12px;padding:12px 16px;font:inherit;font-weight:700;cursor:pointer;background:var(--card2);color:var(--tx);border:1px solid var(--line);min-height:46px}
+.btn.pri{background:var(--blue);border-color:#1c5aa6}.btn.gold{background:linear-gradient(135deg,var(--gold),var(--gold2),var(--gold));color:#111;border:0}
+.btn.block{display:block;width:100%}.btn.sm{padding:8px 12px;min-height:38px;font-size:14px}.btn:disabled{opacity:.55}
+.big{font-size:18px;min-height:58px;border-radius:16px}
+.blink{animation:bl 1.4s ease-in-out infinite}@keyframes bl{0%,100%{transform:scale(1);box-shadow:0 0 0 0 rgba(247,207,90,.7)}50%{transform:scale(1.025);box-shadow:0 0 0 12px rgba(247,207,90,0)}}
+@media (prefers-reduced-motion:reduce){.blink{animation:none}}
+label{display:block;font-weight:700;font-size:14px;margin:12px 0 4px}
+input,textarea,select{width:100%;padding:12px;border-radius:12px;border:1px solid var(--line);background:#0e1627;color:var(--tx);font:inherit}
+textarea{min-height:90px}input:focus,textarea:focus{outline:2px solid var(--gold);border-color:var(--gold)}
+.pw{position:relative}.pw button{position:absolute;right:6px;top:50%;transform:translateY(-50%);background:none;border:0;color:var(--info);font-weight:700;padding:8px;cursor:pointer}
+.msg{padding:11px 12px;border-radius:12px;margin:10px 0;font-size:14px;border:1px solid}
+.msg.bad{background:#3a1519;border-color:#7f1d1d;color:#fecaca}.msg.ok{background:#0f2b1a;border-color:#166534;color:#bbf7d0}.msg.warn{background:#3a2a0c;border-color:#92400e;color:#fde68a}.msg.info{background:#10253f;border-color:#1e4e8c;color:#bfdbfe}
+.chip{display:inline-block;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:800;border:1px solid}
+.c-ok{background:#0f2b1a;color:#86efac;border-color:#166534}.c-warn{background:#3a2a0c;color:#fcd34d;border-color:#92400e}.c-bad{background:#3a1519;color:#fca5a5;border-color:#7f1d1d}.c-info{background:#10253f;color:#93c5fd;border-color:#1e4e8c}.c-mut{background:#1a2338;color:#cbd5e1;border-color:#334155}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:10px 14px;background:#0e1627;border-bottom:1px solid var(--line);position:sticky;top:68px;z-index:15}
+.tabs button{flex:1 0 auto;padding:10px 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--mut);font:inherit;font-weight:700;cursor:pointer;white-space:nowrap}
+.tabs button.on{background:var(--gold);color:#111;border-color:var(--gold)}
+.ad{display:flex;gap:12px;cursor:pointer}.ad .ph{width:84px;height:84px;border-radius:12px;background:#0e1627 center/cover;flex:0 0 auto;display:grid;place-items:center;font-size:28px}
+.ad .b{flex:1;min-width:0}.ad b{display:block;line-height:1.25;margin-bottom:4px}.ad .m{color:var(--mut);font-size:13px}
+.empty{text-align:center;padding:26px 14px}.empty .e{font-size:42px}
+dl.kv{display:grid;grid-template-columns:130px 1fr;gap:8px 10px;margin:0}dl.kv dt{color:var(--mut);font-size:13px}dl.kv dd{margin:0;word-break:break-word}
+.code{font:800 26px/1.2 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.12em;text-align:center;background:#0e1627;border:2px dashed var(--gold);border-radius:14px;padding:16px;margin:10px 0;user-select:all}
+.sheet{position:fixed;inset:0;background:rgba(0,0,0,.65);z-index:50;display:flex;align-items:flex-end;justify-content:center}
+.sheet .in{background:var(--card);width:100%;max-width:720px;max-height:88vh;overflow:auto;border-radius:20px 20px 0 0;padding:16px 16px calc(20px + env(safe-area-inset-bottom));border-top:2px solid var(--gold)}
+.row{display:flex;gap:8px}.row>*{flex:1}.muted{color:var(--mut);font-size:13px}.center{text-align:center}
+.steps li{margin:6px 0}.dots{display:flex;gap:6px;justify-content:center;margin:10px 0}.dots i{width:8px;height:8px;border-radius:50%;background:var(--line)}.dots i.on{background:var(--gold)}
+a{color:var(--info)}.spin{display:inline-block;width:18px;height:18px;border:3px solid #ffffff55;border-top-color:#fff;border-radius:50%;animation:sp .8s linear infinite;vertical-align:middle}@keyframes sp{to{transform:rotate(360deg)}}
+</style>
+</head>
+<body>
+<header class="top"><img src="/logo-lome-logement.png" alt="LOMÉ-LOGEMENTS"><div class="t"><b id="hName">Mon espace privé</b><small id="hSub">Propriétaires, Agents &amp; Démarcheurs</small></div><button class="btn sm" id="hOut" hidden>Déconnexion</button></header>
+<div id="tabs" class="tabs" hidden></div>
+<div class="wrap" id="app"><div class="center" style="padding:40px"><span class="spin"></span></div></div>
+<script>
+(function(){
+"use strict";
+var API=window.LOME_API||"https://script.google.com/macros/s/AKfycbwchJVAB5a1Qm7-Oq6IKfH0uNezoRXCa_KYncTu-J7DO_9ErZrh5by4diClI2C_Bcz5/exec";
+var TK="lome_owner_token_v1",SESSV2="lome_current_owner_session_v2",LISTV2="lome_registered_owners_v2";
+var $=function(s,r){return(r||document).querySelector(s)};
+var S={owner:null,listings:[],subs:[],mods:[],tab:"ads",settings:{},gp:0,loading:true};
+var ERR={network:"Pas de connexion Internet. Réessayez.",bad_login:"Numéro ou mot de passe incorrect.",locked:"🔒 Trop d'essais : votre compte est bloqué. Contactez directement l'administrateur sur WhatsApp.",owner_locked:"🔒 Votre compte est bloqué après 3 erreurs. Contactez directement l'administrateur sur WhatsApp : il vérifiera que c'est bien vous et réinitialisera votre sécurité.",owner_access_pending:"Votre demande est bien reçue. Votre espace s'ouvrira dès que l'administrateur aura confirmé votre numéro WhatsApp.",owner_access_blocked:"Votre accès est suspendu. Contactez l'administrateur sur WhatsApp.",no_password:"Ce compte n'a pas encore de mot de passe.",bad_reset:"Numéro ou code de secours incorrect.",no_recovery:"Aucun code de secours n'existe pour ce compte. Contactez l'administrateur sur WhatsApp.",bad_password:"Mot de passe trop faible : 8 caractères minimum, évitez 12345678 et votre numéro.",bad_recovery:"Le code de secours doit avoir entre 8 et 20 lettres ou chiffres.",bad_facebook:"Le lien Facebook n'est pas valide (il doit commencer par facebook.com ou fb.com).",session_expired:"Votre session a expiré. Reconnectez-vous.",not_allowed:"Action non autorisée. Contactez l'administrateur sur WhatsApp.",rate_limited:"Trop de demandes. Réessayez plus tard.",not_owner_listing:"Cette annonce n'est pas rattachée à votre compte.",bad_request:"Demande incomplète."};
+var CAT={chambre_salon:"Chambre-Salon",terrain:"Terrain",villa:"Villa",appartement:"Appartement",studio:"Studio",maison:"Maison",commercial:"Local commercial"};
+function esc(t){return String(t==null?"":t).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function fmt(n){return Number(n||0).toLocaleString("fr-FR")}
+function dfr(d){if(!d)return"—";var x=new Date(d);return isNaN(x)?String(d):x.toLocaleDateString("fr-FR",{day:"numeric",month:"long",year:"numeric"})}
+function post(a,d){return fetch(API,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(Object.assign({action:a},d||{})),redirect:"follow"}).then(function(r){return r.json()}).catch(function(){return{ok:false,error:"network"}})}
+function tok(){try{return localStorage.getItem(TK)||""}catch(e){return""}}
+function setTok(t){try{t?localStorage.setItem(TK,t):localStorage.removeItem(TK)}catch(e){}}
+function errMsg(r){return ERR[r&&r.error]||"Une erreur est survenue. Réessayez."+(r&&r.error?" ("+esc(r.error)+")":"")}
+function waNum(){var n=(S.settings.officialWhatsApp||"+228 93 36 03 08").replace(/[^0-9]/g,"");return n}
+function waLink(txt){return"https://wa.me/"+waNum()+"?text="+encodeURIComponent(txt)}
+function syncBundle(o){ /* le formulaire « Publier » du site lit cette session */
+  try{localStorage.setItem(SESSV2,JSON.stringify(o));var l=[];try{l=JSON.parse(localStorage.getItem(LISTV2)||"[]")}catch(e){}
+    l=[o].concat(l.filter(function(x){return x&&x.id!==o.id}));localStorage.setItem(LISTV2,JSON.stringify(l))}catch(e){}}
+function msg(t,c){return'<div class="msg '+(c||"bad")+'">'+t+"</div>"}
+function pwField(id,ph){return'<div class="pw"><input id="'+id+'" type="password" autocomplete="current-password" placeholder="'+esc(ph||"Votre mot de passe")+'"><button type="button" data-show="'+id+'">Voir</button></div>'}
+function sheet(html){closeSheet();var d=document.createElement("div");d.className="sheet";d.innerHTML='<div class="in">'+html+"</div>";d.addEventListener("click",function(e){if(e.target===d)closeSheet()});document.body.appendChild(d);return d}
+function closeSheet(){var s=$(".sheet");if(s)s.remove()}
+function busy(b,fn){if(b){b.disabled=true;b.dataset.t=b.textContent;b.innerHTML='<span class="spin"></span>'}return Promise.resolve(fn()).then(function(r){if(b){b.disabled=false;b.textContent=b.dataset.t}return r})}
+
+/* ---------- connexion ---------- */
+function viewLogin(note,ph){
+  $("#tabs").hidden=true;$("#hOut").hidden=true;$("#hName").textContent="Mon espace privé";
+  $("#app").innerHTML='<h1>Connexion à mon espace</h1><p class="muted">Réservé aux propriétaires, agents et démarcheurs dont le numéro a été confirmé par l\'administrateur.</p>'+(note||"")+
+  '<div class="card"><label>Numéro WhatsApp ou téléphone</label><input id="lp" inputmode="tel" autocomplete="tel" placeholder="Ex : 90 00 00 00" value="'+esc(ph||"")+'"><label>Mot de passe</label>'+pwField("lw")+
+  '<button class="btn pri block" id="lgo" style="margin-top:14px">Se connecter</button><p class="center" style="margin:12px 0 0"><a href="#" id="lforgot">Mot de passe oublié ?</a></p></div>'+
+  '<p class="center muted">Pas encore de compte ? <a href="/">Retour au site</a>, puis « Espace Pro » → « M\'inscrire ».</p>';
+  $("#lgo").onclick=function(){var p=$("#lp").value,w=$("#lw").value;if(p.replace(/\D/g,"").length<8||!w){viewLogin(msg("Entrez votre numéro et votre mot de passe."),p);return}
+    busy(this,function(){return post("owner_login",{phone:p.replace(/\D/g,"").slice(-8),password:w})}).then(function(r){
+      if(r&&r.ok&&r.owner){setTok(r.sessionToken||"");syncBundle(r.owner);loadDash();return}
+      if(r&&r.error==="no_password"&&r.reset){viewNewPassword(p);return}
+      var extra=(r&&r.error==="bad_login"&&typeof r.left==="number")?" Il vous reste "+r.left+" essai"+(r.left>1?"s":"")+" avant le blocage.":"";
+      var wa=(r&&(r.error==="owner_locked"||r.error==="owner_access_blocked"||r.error==="no_recovery"))?'<br><a class="btn gold sm" style="display:inline-block;margin-top:8px;text-decoration:none" target="_blank" rel="noopener" href="'+waLink("Bonjour, mon compte LOMÉ-LOGEMENTS est bloqué (numéro "+p+"). Pouvez-vous le réinitialiser ?")+'">Écrire à l\'administrateur sur WhatsApp</a>':"";
+      viewLogin(msg(errMsg(r)+extra+wa,r&&r.error==="owner_access_pending"?"info":"bad"),p)})};
+  $("#lforgot").onclick=function(e){e.preventDefault();viewForgot($("#lp").value)};
+}
+function viewForgot(ph,note){
+  $("#app").innerHTML='<h1>Mot de passe oublié</h1><p class="muted">Entrez votre numéro, le <b>code de secours</b> de 8 caractères, puis choisissez un nouveau mot de passe. Après 3 erreurs, le compte est bloqué : il faut alors contacter l\'administrateur.</p>'+(note||"")+
+  '<div class="card"><label>Numéro WhatsApp ou téléphone</label><input id="fp" inputmode="tel" value="'+esc(ph||"")+'"><label>Code de secours</label><input id="fr" autocapitalize="characters" placeholder="8 caractères"><label>Nouveau mot de passe</label>'+pwField("fw","8 caractères minimum")+
+  '<button class="btn pri block" id="fgo" style="margin-top:14px">Changer mon mot de passe</button></div><p class="center"><a href="#" id="fback">← Retour à la connexion</a></p>'+
+  '<p class="center muted">Plus de code de secours ? <a target="_blank" rel="noopener" href="'+waLink("Bonjour, j'ai oublié mon mot de passe et mon code de secours (numéro "+esc(ph||"")+").")+'">Écrivez à l\'administrateur sur WhatsApp</a></p>';
+  $("#fback").onclick=function(e){e.preventDefault();viewLogin()};
+  $("#fgo").onclick=function(){var p=$("#fp").value,c=$("#fr").value,w=$("#fw").value;
+    busy(this,function(){return post("owner_reset",{phone:p.replace(/\D/g,"").slice(-8),recovery:c,password:w})}).then(function(r){
+      if(r&&r.ok&&r.owner){syncBundle(r.owner);viewShowCode(r.recoveryCode,"Mot de passe changé ✅","Notez bien votre NOUVEAU code de secours. L'ancien ne fonctionne plus.",function(){viewLogin(msg("Mot de passe changé. Connectez-vous avec le nouveau.","ok"),p)});return}
+      var extra=(r&&r.error==="bad_reset"&&typeof r.left==="number")?" Il vous reste "+r.left+" essai"+(r.left>1?"s":"")+" avant le blocage.":"";
+      viewForgot(p,msg(errMsg(r)+extra))})}}
+function viewNewPassword(ph,note){
+  $("#app").innerHTML='<h1>Créez votre nouveau mot de passe</h1><div class="msg info">L\'administrateur a remis votre sécurité à zéro. Choisissez maintenant un <b>nouveau mot de passe</b>. Un nouveau code de secours vous sera donné.</div>'+(note||"")+
+  '<div class="card"><label>Numéro</label><input id="np" inputmode="tel" value="'+esc(ph||"")+'"><label>Nouveau mot de passe</label>'+pwField("nw","8 caractères minimum")+'<button class="btn gold block" id="ngo" style="margin-top:14px">Créer mon mot de passe</button></div>';
+  $("#ngo").onclick=function(){var p=$("#np").value,w=$("#nw").value;
+    busy(this,function(){return post("owner_set_password",{phone:p.replace(/\D/g,"").slice(-8),password:w})}).then(function(r){
+      if(r&&r.ok){if(r.sessionToken){setTok(r.sessionToken);syncBundle(r.owner)}viewShowCode(r.recoveryCode,"Mot de passe créé ✅","Voici votre NOUVEAU code de secours.",function(){r.sessionToken?loadDash():viewLogin(msg("Mot de passe créé. Connectez-vous.","ok"),p)});return}
+      viewNewPassword(p,msg(errMsg(r)))})}}
+function viewShowCode(code,title,sub,next){
+  $("#tabs").hidden=true;
+  $("#app").innerHTML='<h1>'+esc(title)+'</h1><p>'+esc(sub)+'</p><div class="code" id="cc">'+esc(code)+'</div><div class="row"><button class="btn" id="ccopy">📋 Copier</button><button class="btn" id="cshot">📷 Je fais une capture</button></div>'+
+  '<div class="msg warn">Ce code ne sera <b>plus jamais affiché</b>. Notez-le sur papier ou faites une capture d\'écran. Sans lui, si vous oubliez votre mot de passe, il faudra passer par l\'administrateur.</div>'+
+  '<label style="display:flex;gap:10px;align-items:flex-start;font-weight:600"><input type="checkbox" id="ck" style="width:22px;height:22px;flex:0 0 auto"> J\'ai bien noté mon code de secours.</label>'+
+  '<button class="btn gold block big" id="cgo" disabled style="margin-top:14px">Continuer</button>';
+  $("#ck").onchange=function(){$("#cgo").disabled=!this.checked};
+  $("#ccopy").onclick=function(){try{navigator.clipboard.writeText(code);this.textContent="✅ Copié"}catch(e){this.textContent="Notez-le à la main"}};
+  $("#cshot").onclick=function(){alert("Faites maintenant une capture d'écran de ce code avec votre téléphone.")};
+  $("#cgo").onclick=function(){next&&next()}}
+
+/* ---------- espace ---------- */
+function loadDash(){
+  $("#app").innerHTML='<div class="center" style="padding:40px"><span class="spin"></span></div>';
+  var t=tok();if(!t){viewLogin();return}
+  post("owner_dashboard",{sessionToken:t}).then(function(r){
+    if(!(r&&r.ok&&r.owner)){setTok("");viewLogin(r&&r.error&&r.error!=="session_expired"?msg(errMsg(r)):"");return}
+    S.owner=r.owner;S.listings=r.listings||[];S.subs=r.submissions||[];S.mods=r.modificationRequests||[];syncBundle(r.owner);
+    $("#hOut").hidden=false;$("#hName").textContent=(r.owner.fullName||"Mon espace");$("#hSub").textContent=r.owner.verificationStatus==="verifie"?"✔ Compte vérifié":"✔ Numéro confirmé";
+    var go=/[?&]guide=1/.test(location.search);if(go)S.tab="guide";
+    renderTabs();render()})}
+function renderTabs(){var t=[["ads","📋 Mes annonces"],["guide","📖 Guide"],["sec","🔐 Sécurité"],["prof","👤 Profil"]],el=$("#tabs");el.hidden=false;
+  el.innerHTML=t.map(function(x){return'<button data-t="'+x[0]+'" class="'+(S.tab===x[0]?"on":"")+'">'+x[1]+"</button>"}).join("");
+  el.onclick=function(e){var b=e.target.closest("button");if(!b)return;S.tab=b.dataset.t;S.gp=0;renderTabs();render();window.scrollTo(0,0)}}
+function render(){var f={ads:viewAds,guide:viewGuide,sec:viewSec,prof:viewProf}[S.tab]||viewAds;f()}
+
+function modOf(id){var st=["pending","authorized","submitted","changes_requested"],x=null;S.mods.forEach(function(m){if(String(m.listingId)===String(id)&&st.indexOf(m.status)>-1)x=m});return x}
+function items(){
+  var out=[],ids={};
+  S.listings.forEach(function(l){ids[String(l.id)]=1;var m=modOf(l.id);out.push({kind:"live",id:l.id,p:l,date:l.publishedDate,st:m?"mod":"live",mod:m})});
+  S.subs.forEach(function(s){var p=s.property||{};if(s.status==="approved"&&p.id&&ids[String(p.id)])return;
+    out.push({kind:"sub",id:s.id,p:p,date:s.submittedAt,st:s.status==="approved"?"approved":s.status==="rejected"?"rejected":s.status==="verified_awaiting_payment"?"pay":"pending",notes:s.adminNotes||"",ref:p.reference})});
+  return out}
+var ST={pending:["En attente","c-warn","L'administrateur va vérifier votre annonce."],pay:["Paiement à vérifier","c-warn","Votre annonce est vérifiée. L'administrateur contrôle le paiement avant la mise en ligne."],live:["En ligne","c-ok","Votre annonce est visible sur le site."],approved:["Approuvée","c-ok","Votre annonce est approuvée."],rejected:["Refusée","c-bad","Votre annonce a été refusée. Corrigez puis déposez-la de nouveau."],mod:["En cours de modification","c-info","Une demande de modification est en cours."]};
+function typeLabel(p){var c=CAT[p.category]||"Logement",o=p.offerType==="vendre"?" à vendre":p.offerType==="louer"?" à louer":"";return c+o}
+function priceLabel(p){var sale=p.offerType==="vendre"||(p.offerType!=="louer"&&(p.category==="terrain"||(p.category==="maison"&&p.price>=5e6)));return fmt(p.price)+" FCFA"+(sale?"":" / mois")}
+function thumb(p){var u=p.photos&&p.photos[0]&&(p.photos[0].url||p.photos[0]);if(typeof u==="string"&&u&&u.indexOf("data:")!==0)return'style="background-image:url('+"'"+esc(u)+"'"+')"';return""}
+function viewAds(){
+  var it=items(),h='<button class="btn gold big block blink" id="pub">＋ Publier un bien</button>';
+  if(S.owner.promoTrialEnd){var left=Math.max(0,3-(S.owner.freeListingsUsed||0));h+='<div class="msg info" style="margin-top:12px">🎁 Offre de lancement : annonces gratuites chaque mois jusqu\'au '+esc(dfr(S.owner.promoTrialEnd))+'.</div>'}
+  h+='<h2>Mes annonces ('+it.length+')</h2>';
+  if(!it.length)h+='<div class="card empty"><div class="e">🏠</div><h3>Votre espace est vide pour le moment</h3><p class="muted">Vous n\'avez pas encore déposé d\'annonce. Appuyez sur <b>« Publier un bien »</b> pour commencer. Ensuite, vous suivrez ici le statut de chaque annonce : En attente, En ligne, Refusée…</p><button class="btn" id="g0">📖 Lire le guide</button></div>';
+  it.forEach(function(x,i){var s=ST[x.st],p=x.p;h+='<div class="card ad" data-i="'+i+'"><div class="ph" '+thumb(p)+'>'+(thumb(p)?"":"🏠")+'</div><div class="b"><b>'+esc(p.title||"Annonce")+'</b><span class="chip '+s[1]+'">'+s[0]+'</span><div class="m" style="margin-top:6px">'+esc(typeLabel(p))+" · "+esc(priceLabel(p))+(p.neighborhood?" · "+esc(p.neighborhood):"")+"</div></div></div>"});
+  $("#app").innerHTML=h;$("#pub").onclick=function(){location.href="/?publier=1"};var g=$("#g0");if(g)g.onclick=function(){S.tab="guide";renderTabs();render()};
+  document.querySelectorAll(".ad").forEach(function(c){c.onclick=function(){openAd(it[+c.dataset.i])}})}
+function openAd(x){
+  var s=ST[x.st],p=x.p,h='<h2 style="margin-top:0">'+esc(p.title||"Annonce")+'</h2><p><span class="chip '+s[1]+'" style="font-size:14px">'+s[0]+"</span></p><p>"+esc(s[2])+"</p>";
+  if(x.st==="rejected"&&x.notes)h+=msg("<b>Motif :</b> "+esc(String(x.notes).replace(/^Refusée\s*:\s*/,"")),"bad");
+  h+='<dl class="kv"><dt>Type</dt><dd>'+esc(typeLabel(p))+'</dd><dt>Prix</dt><dd>'+esc(priceLabel(p))+'</dd><dt>Quartier</dt><dd>'+esc(p.neighborhood||"—")+'</dd>'+(p.reference?'<dt>Référence</dt><dd>'+esc(p.reference)+"</dd>":"")+'<dt>Date</dt><dd>'+esc(dfr(x.date))+"</dd></dl>";
+  h+='<h3>Étapes</h3><ol class="steps muted"><li>Déposée → <b>En attente</b></li><li>Vérifiée par l\'administrateur (paiement si besoin)</li><li>Mise <b>En ligne</b> ou <b>Refusée</b> avec un motif</li></ol>';
+  var mod=x.mod;
+  if(mod)h+=msg("📝 Demande de modification : <b>"+({pending:"envoyée, en attente de l'administrateur",authorized:"autorisée par l'administrateur",submitted:"envoyée pour contrôle",changes_requested:"des précisions vous sont demandées"}[mod.status]||esc(mod.status))+"</b>.","info");
+  if(x.st==="live"||x.st==="mod"){
+    if(mod&&mod.status==="authorized")h+='<button class="btn gold block" id="msub">✏️ Faire ma modification</button>';
+    else if(!mod)h+='<button class="btn block" id="mreq">✏️ Demander une modification</button><p class="muted">Vous ne modifiez pas directement : l\'administrateur doit d\'abord vous autoriser, puis valider vos changements.</p>'}
+  h+='<button class="btn block" id="cl" style="margin-top:10px">Fermer</button>';
+  var d=sheet(h);$("#cl",d).onclick=closeSheet;
+  var r=$("#mreq",d);if(r)r.onclick=function(){closeSheet();sheet('<h2 style="margin-top:0">Demande de modification</h2><p class="muted">Dites ce que vous voulez changer (prix, photos, description…).</p><textarea id="mm" placeholder="Ex : je veux baisser le loyer à 75 000 FCFA"></textarea><button class="btn pri block" id="mgo" style="margin-top:12px">Envoyer à l\'administrateur</button><button class="btn block" id="mx" style="margin-top:8px">Annuler</button>');
+    $("#mx").onclick=closeSheet;$("#mgo").onclick=function(){var m=$("#mm").value.trim();if(m.length<5){alert("Écrivez au moins quelques mots.");return}
+      busy(this,function(){return post("owner_mod_request",{sessionToken:tok(),listingId:String(p.id),message:m})}).then(function(r){if(r&&r.ok){closeSheet();loadDash()}else alert(errMsg(r))})}};
+  var sb=$("#msub",d);if(sb)sb.onclick=function(){closeSheet();var o=p;sheet('<h2 style="margin-top:0">Votre modification</h2><label>Titre</label><input id="et" value="'+esc(o.title||"")+'"><label>Prix (FCFA)</label><input id="ep" inputmode="numeric" value="'+esc(o.price||"")+'"><label>Description</label><textarea id="ed">'+esc(o.description||"")+'</textarea><button class="btn gold block" id="ego" style="margin-top:12px">Envoyer pour validation</button><button class="btn block" id="ex" style="margin-top:8px">Annuler</button>');
+    $("#ex").onclick=closeSheet;$("#ego").onclick=function(){var n=JSON.parse(JSON.stringify(o));n.title=$("#et").value.trim()||o.title;n.price=Number($("#ep").value.replace(/\D/g,""))||o.price;n.description=$("#ed").value;
+      busy(this,function(){return post("owner_mod_submit",{sessionToken:tok(),requestId:mod.id,listing:n})}).then(function(r){if(r&&r.ok){closeSheet();loadDash()}else alert(errMsg(r))})}}}
+
+/* ---------- guide ---------- */
+function guide(){var P=Number(S.settings.priceStandardAd||1500),F=Number(S.settings.priceFeaturedAd||3000);
+ return[
+ ["Bienvenue dans votre espace privé","<p>Cet espace est <b>à vous seul</b>. Personne d'autre ne voit vos informations. Il s'est ouvert parce que l'administrateur a confirmé votre numéro WhatsApp.</p><p>Vous y faites tout : <b>publier un bien</b>, <b>suivre le statut</b> de vos annonces, gérer votre <b>sécurité</b> et voir votre <b>profil</b>.</p><p>Même sans annonce, l'espace est ouvert : il est simplement vide.</p>"],
+ ["Publier un bien","<ol class='steps'><li>Appuyez sur <b>« Publier un bien »</b> (bouton doré en haut de « Mes annonces »).</li><li>Choisissez <b>À louer</b> ou <b>À vendre</b>, puis le type de bien (maison, studio, appartement, terrain…).</li><li>Remplissez : titre, prix, quartier, description, caractéristiques.</li><li>Ajoutez de vraies photos : la <b>façade d'abord</b>, puis l'intérieur.</li><li>Envoyez. L'annonce est <b>En attente</b>.</li></ol><p class='muted'>Exemple : « Maison à vendre à Lomé, 3 chambres, cour, quartier Agoè ».</p>"],
+ ["Suivre le statut de vos annonces","<p>Dans « Mes annonces », touchez une annonce pour voir son statut :</p><ul class='steps'><li><span class='chip c-warn'>En attente</span> : l'administrateur vérifie.</li><li><span class='chip c-warn'>Paiement à vérifier</span> : l'annonce est bonne, le paiement est contrôlé.</li><li><span class='chip c-ok'>En ligne</span> : visible par tout le monde.</li><li><span class='chip c-bad'>Refusée</span> : vous voyez le <b>motif</b> ; corrigez et redéposez.</li><li><span class='chip c-info'>En cours de modification</span> : une demande de changement est en cours.</li></ul><p>Seul l'administrateur peut approuver, refuser ou mettre en ligne.</p>"],
+ ["L'argent : tarifs et paiement","<ul class='steps'><li><b>Annonce standard</b> : "+fmt(P)+" FCFA pour 30 jours.</li><li><b>Annonce à la une (vedette)</b> : "+fmt(F)+" FCFA pour 30 jours, mise en avant.</li><li><b>Offre de lancement</b> : des annonces gratuites chaque mois pendant votre période d'essai"+(S.owner&&S.owner.promoTrialEnd?" (jusqu'au "+esc(dfr(S.owner.promoTrialEnd))+")":"")+". Une annonce gratuite non utilisée s'ajoute au mois suivant.</li><li>Le paiement se fait par <b>Mobile Money (T-Money ou Flooz)</b>. Notez la <b>référence</b> du paiement dans le formulaire : l'administrateur la vérifie.</li><li>Les numéros de paiement sont dans le formulaire de dépôt, au moment de payer.</li></ul>"],
+ ["Modifier un bien","<p>Vous ne pouvez <b>pas</b> modifier une annonce en ligne directement.</p><ol class='steps'><li>Touchez l'annonce, puis <b>« Demander une modification »</b>.</li><li>L'administrateur reçoit votre demande tout de suite. Il peut vous poser des questions.</li><li>S'il est d'accord, il vous <b>autorise</b>. Le bouton <b>« Faire ma modification »</b> apparaît.</li><li>Vous envoyez vos changements.</li><li>L'administrateur vérifie et approuve : alors seulement, ils deviennent visibles.</li></ol>"],
+ ["Mot de passe et code de secours","<ul class='steps'><li>À l'inscription, un <b>code de secours</b> (8 caractères) s'affiche <b>une seule fois</b>. Notez-le.</li><li>Dans l'onglet <b>🔐 Sécurité</b>, vous pouvez créer un nouveau code de secours quand vous voulez.</li><li>Mot de passe oublié ? Utilisez « Mot de passe oublié » avec votre code de secours.</li><li><b>3 erreurs</b> de mot de passe, ou 3 erreurs de code de secours : <b>votre compte est bloqué</b>.</li><li>Compte bloqué, ou plus de mot de passe ni de code ? Écrivez à l'administrateur sur WhatsApp. Il vérifie que c'est bien vous, remet votre sécurité à zéro, et vous créez un nouveau mot de passe.</li></ul>"],
+ ["Les règles du site","<ul class='steps'><li>Publiez seulement des biens <b>réels et disponibles</b>, avec de <b>vraies photos</b>.</li><li>Un seul numéro WhatsApp : <b>le vôtre</b>.</li><li>Pas de doublon : une annonce par bien.</li><li>Quand un bien est loué ou vendu, <b>prévenez l'administrateur</b>.</li><li>Ne demandez jamais d'argent « pour réserver » avant une visite.</li><li>L'administrateur peut refuser ou retirer une annonce non conforme.</li></ul>"],
+ ["Besoin d'aide ?","<p>Écrivez à l'administrateur sur WhatsApp : il répond aux questions sur vos annonces, vos paiements et votre accès.</p><a class='btn gold block' style='text-decoration:none;text-align:center' target='_blank' rel='noopener' href='"+waLink("Bonjour, j'ai une question sur mon espace LOMÉ-LOGEMENTS.")+"'>Écrire sur WhatsApp</a>"]]}
+function viewGuide(){var G=guide(),i=Math.min(S.gp,G.length-1),p=G[i];
+ $("#app").innerHTML='<h1>📖 Guide du Propriétaire / Agent / Démarcheur</h1><div class="dots">'+G.map(function(_,k){return'<i class="'+(k===i?"on":"")+'"></i>'}).join("")+'</div><div class="card"><h2 style="margin-top:0">'+(i+1)+". "+esc(p[0])+"</h2>"+p[1]+'</div><div class="row"><button class="btn" id="gp"'+(i===0?" disabled":"")+'>← Précédent</button><button class="btn pri" id="gn"'+(i===G.length-1?" disabled":"")+'>Suivant →</button></div><p class="center muted">Page '+(i+1)+" sur "+G.length+"</p>";
+ $("#gp").onclick=function(){S.gp=i-1;viewGuide();window.scrollTo(0,0)};$("#gn").onclick=function(){S.gp=i+1;viewGuide();window.scrollTo(0,0)}}
+
+/* ---------- sécurité ---------- */
+function viewSec(note){
+ $("#app").innerHTML='<h1>🔐 Ma sécurité</h1>'+(note||"")+'<div class="card"><h2 style="margin-top:0">Mot de passe de secours</h2><p>Votre code de secours vous permet de changer votre mot de passe si vous l\'oubliez.</p><p class="muted">Pour votre protection, il est enregistré de façon cachée : <b>il ne peut pas être réaffiché</b>. Mais vous pouvez <b>créer un nouveau code</b> ici, le voir et le noter. L\'ancien code ne marchera plus.</p></div>'+
+ '<div class="card"><h3 style="margin-top:0">Créer mon nouveau code de secours</h3><label>Confirmez votre mot de passe</label>'+pwField("sp")+'<label>Choisir mon propre code <span class="muted">(facultatif, 8 à 20 lettres ou chiffres)</span></label><input id="sc" autocapitalize="characters" placeholder="Laisser vide pour un code automatique"><button class="btn gold block" id="sgo" style="margin-top:14px">Créer et voir mon code</button></div>'+
+ '<div class="card"><h3 style="margin-top:0">Règles de protection</h3><ul class="steps muted"><li>3 erreurs de mot de passe : le compte est bloqué.</li><li>3 erreurs de code de secours : le compte est bloqué.</li><li>Compte bloqué : contactez l\'administrateur sur WhatsApp. Il réinitialise votre sécurité et vous créez un nouveau mot de passe.</li></ul><a class="btn block" style="text-decoration:none;text-align:center" target="_blank" rel="noopener" href="'+waLink("Bonjour, j'ai un problème de mot de passe sur LOMÉ-LOGEMENTS (numéro "+esc(S.owner.phone||"")+").")+'">Contacter l\'administrateur</a></div>';
+ $("#sgo").onclick=function(){var pw=$("#sp").value,c=$("#sc").value;if(!pw){viewSec(msg("Entrez votre mot de passe pour confirmer."));return}
+  busy(this,function(){return post("owner_new_recovery",{sessionToken:tok(),password:pw,recovery:c})}).then(function(r){
+   if(r&&r.ok){viewShowCode(r.recoveryCode,"Nouveau code de secours ✅",r.custom?"Voici le code que vous avez choisi.":"Voici votre nouveau code de secours.",function(){S.tab="sec";renderTabs();render()});return}
+   viewSec(msg(errMsg(r)))})}}
+
+/* ---------- profil ---------- */
+function viewProf(note,edit){
+ var o=S.owner,last=S.subs.length?S.subs[S.subs.length-1]:null,lp=(last&&last.property)||{};
+ var rows=[["Nom",o.fullName],["Prénom",o.firstName],["Nom de famille",o.lastName],["Agence",o.agencyName],["Téléphone",o.phone?"+228 "+o.phone:""],["WhatsApp",o.whatsApp?"+"+o.whatsApp:""],["Quartier",o.neighborhood],["Email",o.email],["Lien Facebook",o.facebook],["À propos",o.about],["Compte",o.verificationStatus==="verifie"?"Vérifié ✔":"Numéro confirmé ✔"],["Inscrit le",dfr(o.registeredAt)]];
+ var h='<h1>👤 Mon profil</h1>'+(note||"")+'<p class="muted">Ces informations sont visibles <b>uniquement dans votre espace privé</b>.</p><div class="card"><dl class="kv">'+rows.filter(function(r){return r[1]}).map(function(r){return"<dt>"+r[0]+"</dt><dd>"+(r[0]==="Lien Facebook"?'<a target="_blank" rel="noopener" href="'+esc(/^https?:/i.test(r[1])?r[1]:"https://"+r[1])+'">'+esc(r[1])+"</a>":esc(r[1]))+"</dd>"}).join("")+'</dl></div>';
+ if(edit)h+='<div class="card"><h3 style="margin-top:0">Compléter mes informations</h3><label>Nom de l\'agence</label><input id="pa" value="'+esc(o.agencyName||"")+'"><label>Quartier principal</label><input id="pn" value="'+esc(o.neighborhood||"")+'"><label>Lien Facebook</label><input id="pf" inputmode="url" placeholder="https://facebook.com/votre-page" value="'+esc(o.facebook||"")+'"><label>Email</label><input id="pe" inputmode="email" value="'+esc(o.email||"")+'"><label>À propos de moi</label><textarea id="pb" maxlength="300">'+esc(o.about||"")+'</textarea><div class="row" style="margin-top:12px"><button class="btn gold" id="psv">Enregistrer</button><button class="btn" id="pcx">Annuler</button></div></div>';
+ else h+='<button class="btn block" id="ped">✏️ Compléter mon profil (Facebook, email…)</button>';
+ var it=items();h+='<h2>Informations sur mes biens ('+it.length+')</h2>';
+ if(!it.length)h+='<div class="card muted">Aucun bien pour le moment.</div>';
+ it.forEach(function(x){var p=x.p,s=ST[x.st];h+='<div class="card"><b>'+esc(p.title||"Annonce")+'</b> <span class="chip '+s[1]+'">'+s[0]+'</span><dl class="kv" style="margin-top:8px"><dt>Type</dt><dd>'+esc(typeLabel(p))+'</dd><dt>Prix</dt><dd>'+esc(priceLabel(p))+'</dd>'+(p.neighborhood?'<dt>Quartier</dt><dd>'+esc(p.neighborhood)+'</dd>':"")+(p.addressDetails?'<dt>Adresse</dt><dd>'+esc(p.addressDetails)+'</dd>':"")+(p.bedrooms?'<dt>Chambres</dt><dd>'+esc(p.bedrooms)+'</dd>':"")+(p.bathrooms?'<dt>Salles d\'eau</dt><dd>'+esc(p.bathrooms)+'</dd>':"")+(p.cautionMonths?'<dt>Caution</dt><dd>'+esc(p.cautionMonths)+' mois</dd>':"")+(p.reference?'<dt>Référence</dt><dd>'+esc(p.reference)+'</dd>':"")+"</dl></div>"});
+ if(last){var extra=[["Rôle / lien avec le bien",lp.mandateLink||lp.submitterRole||last.submitterRole],["Zone d'activité",lp.activityZone||last.activityZone],["Nom sur l'annonce",last.submitterName||lp.agentName]].filter(function(r){return r[1]});
+  if(extra.length)h+='<h2>Autres informations remplies</h2><div class="card"><dl class="kv">'+extra.map(function(r){return"<dt>"+r[0]+"</dt><dd>"+esc(r[1])+"</dd>"}).join("")+"</dl></div>"}
+ $("#app").innerHTML=h;
+ var e=$("#ped");if(e)e.onclick=function(){viewProf("",true)};var c=$("#pcx");if(c)c.onclick=function(){viewProf()};
+ var sv=$("#psv");if(sv)sv.onclick=function(){busy(this,function(){return post("owner_profile_save",{sessionToken:tok(),profile:{agencyName:$("#pa").value,neighborhood:$("#pn").value,facebook:$("#pf").value,email:$("#pe").value,about:$("#pb").value}})}).then(function(r){
+   if(r&&r.ok&&r.owner){S.owner=r.owner;syncBundle(r.owner);viewProf(msg("Profil enregistré ✅","ok"))}else viewProf(msg(errMsg(r)),true)})}}
+
+/* ---------- démarrage ---------- */
+document.addEventListener("click",function(e){var b=e.target.closest("[data-show]");if(b){var i=document.getElementById(b.dataset.show);i.type=i.type==="password"?"text":"password";b.textContent=i.type==="password"?"Voir":"Cacher"}});
+$("#hOut").onclick=function(){setTok("");try{localStorage.removeItem(SESSV2)}catch(e){}S.owner=null;viewLogin(msg("Vous êtes déconnecté.","ok"))};
+fetch(API+"?action=public&t="+Date.now(),{redirect:"follow"}).then(function(r){return r.json()}).then(function(d){S.settings=(d&&(d.siteSettings||d.settings))||{}}).catch(function(){}).then(function(){var q=location.search,nv=/[?&]nouveau=1/.test(q),tel=(q.match(/[?&]tel=(\d+)/)||[])[1]||"";if(!tok()&&nv)viewNewPassword(tel);else if(tok())loadDash();else viewLogin()});
+})();
+</script>
+</body>
+</html>

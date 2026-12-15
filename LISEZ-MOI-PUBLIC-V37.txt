@@ -1,0 +1,6 @@
+LOMÉ-LOGEMENTS — PUBLIC V37
+Base : V36.
+- NOUVEAU : page /espace-pro.html = espace privé du propriétaire / agent / démarcheur (s'ouvre après confirmation du numéro par l'administrateur, même sans annonce) : Mes annonces (statuts), bouton Publier un bien, Guide, Sécurité (code de secours), Profil.
+- Connexion : après « Se connecter », ouverture automatique de l'espace privé. « Espace Pro » ouvre directement l'espace quand on est connecté.
+- 3 erreurs de mot de passe ou de code de secours : compte bloqué, message vers l'administrateur sur WhatsApp.
+Serveur : Code-V10.gs obligatoire.

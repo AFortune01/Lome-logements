@@ -53,3 +53,23 @@ document.addEventListener('click', function (e) {
     history.back();
   }
 }, true);
+
+
+/* Espace privé : « Espace Pro » ouvre directement l'espace quand on est connecté ; ?publier=1 ouvre le formulaire « Publier » */
+(function () {
+  function txt(el) { return (el.textContent || '').replace(/\s+/g, ' ').trim(); }
+  function owner() { try { var o = JSON.parse(localStorage.getItem('lome_current_owner_session_v2') || 'null'); return o && (o.verificationStatus === 'numero_confirme' || o.verificationStatus === 'verifie') && localStorage.getItem('lome_owner_token_v1') ? o : null; } catch (e) { return null; } }
+  document.addEventListener('click', function (e) {
+    var b = e.target && e.target.closest ? e.target.closest('button,a') : null;
+    if (b && txt(b) === 'Espace Pro' && owner()) { e.preventDefault(); e.stopPropagation(); location.href = '/espace-pro.html'; }
+  }, true);
+  if (/[?&]publier=1/.test(location.search)) {
+    var n = 0, timer = setInterval(function () {
+      n++;
+      var bs = document.querySelectorAll('button'), hit = null;
+      for (var i = 0; i < bs.length; i++) { if (txt(bs[i]) === 'Publier') { hit = bs[i]; break; } }
+      if (hit) { clearInterval(timer); try { history.replaceState(null, '', location.pathname); } catch (e) {} hit.click(); }
+      else if (n > 60) clearInterval(timer);
+    }, 120);
+  }
+})();

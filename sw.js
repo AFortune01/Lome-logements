@@ -126,16 +126,16 @@ define(['./workbox-7e5eb42b'], (function (workbox) { 'use strict';
     "revision": "b35db618bd2a11d99049dedf9f325793"
   }, {
     "url": "nav-fix.js",
-    "revision": "09ba803ff34a7292a623311fb06c8e96"
+    "revision": "9146c0f302c49ecdbd719c8ae27aaf11"
   }, {
     "url": "index.html",
-    "revision": "f2bdd1a7f1da689de35856055d97be1a"
+    "revision": "91605308951c81d242fc2094501c1d99"
   }, {
     "url": "index-LLP34.css",
     "revision": "2d847606a809b3d19f8b3e93933dcb22"
   }, {
     "url": "index-V34lome.js",
-    "revision": "9c49ba162b3fe644ab1c1834bf925904"
+    "revision": "7fb6db9f61415ce5b00371180b0e0922"
   }, {
     "url": "favicon.ico",
     "revision": "afeb3fafff32b07499ad39cab88182e2"
@@ -171,6 +171,6 @@ define(['./workbox-7e5eb42b'], (function (workbox) { 'use strict';
     "revision": "80a41aaed025a4f3aa6aae858cf3c51d"
   }], {});
   workbox.cleanupOutdatedCaches();
-  workbox.registerRoute(new workbox.NavigationRoute(workbox.createHandlerBoundToURL("index.html"), {denylist: [/^\/(a-propos|faq|guide-locataire|guide-agent|contact|conditions|confidentialite|suppression-donnees)(\.html)?$/]}));
+  workbox.registerRoute(new workbox.NavigationRoute(workbox.createHandlerBoundToURL("index.html"), {denylist: [/^\/(a-propos|faq|guide-locataire|guide-agent|contact|conditions|confidentialite|suppression-donnees|espace-pro)(\.html)?$/]}));
 
 }));
