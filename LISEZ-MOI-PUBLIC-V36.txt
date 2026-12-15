@@ -1,0 +1,11 @@
+LOMÉ-LOGEMENTS — SITE PUBLIC V36
+
+Base : ZIP public V35 fourni par l’utilisateur.
+Modifications :
+- Le message WhatsApp de compte est reformulé comme une demande d’ouverture de l’espace privé.
+- Le texte indique explicitement que l’accès est ouvert après confirmation par l’administration.
+- Le bouton devient « Envoyer ma demande sur WhatsApp » et le message prérempli contient nom, numéro et code de demande.
+- Le champ Caution / Avance est masqué lorsque « À vendre » est choisi ; le contrôle existant ne l’exige déjà pas pour une vente.
+- La version de chargement est actualisée.
+
+IMPORTANT : la règle d’accès serveur est dans Code-V9.gs. Déployer ce code et les ZIP coordonnés avant de tester les comptes.

@@ -1,4 +1,4 @@
-V35 (14/12/2026) : (1) formulaire de dépôt : choix « À louer / À vendre » puis type de bien ; l'annonce affiche « Maison complète à vendre », etc. ; prix de vente sans « / mois » ; (2) lien partagé : image = uniquement le vrai logo (logo-partage-v34.jpg), l'aperçu est cliquable vers le site, anciennes images de partage et faux icon.svg supprimés.
+V36 (15/12/2026) : (1) formulaire de dépôt : choix « À louer / À vendre » puis type de bien ; l'annonce affiche « Maison complète à vendre », etc. ; prix de vente sans « / mois » ; (2) lien partagé : image = uniquement le vrai logo (logo-partage-v34.jpg), l'aperçu est cliquable vers le site, anciennes images de partage et faux icon.svg supprimés.
 
 V34 (13/12/2026) : (1) « Nom de famille » sans mention des 3 caractères (règle gardée en arrière-plan) ; (2) messages d'erreur : « Veuillez bien renseigner votre nom de famille. » ; (3) bouton Paiements T-Money/Flooz retiré du bas de page, gros bouton « Publier une annonce » doré qui clignote.
 
