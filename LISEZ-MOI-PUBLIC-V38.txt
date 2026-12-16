@@ -1,0 +1,4 @@
+LOMÉ-LOGEMENTS — PUBLIC V38 (base V37)
+- Le site n'envoie plus au serveur les anciens comptes gardés dans les téléphones : les anciens comptes ne reviennent plus.
+- Nettoyage unique des anciennes listes de comptes dans chaque téléphone.
+Serveur : Code-V11.gs obligatoire.

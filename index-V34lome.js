@@ -279,8 +279,8 @@ function LOutSet(l){try{localStorage.setItem(L_OB,JSON.stringify(l));return!0}ca
 function LFlush(){if(LBusy||!LApi())return Promise.resolve();var q=LOutGet();if(!q.length)return Promise.resolve();LBusy=!0;var run=function(i){if(i>=q.length)return Promise.resolve();var it=q[i],d=Object.assign({},it.d);if(it.adm){d.token=LTok();if(!d.token){it.done=!0;return run(i+1)}}return LPost(it.a,d).then(function(r){if(r&&(r.ok||r.error==="unauthorized"||r.error==="bad_submission"||r.error==="locked"||r.error==="rate_limited"))it.done=!0;return run(i+1)})};return run(0).then(function(){var rest=LOutGet().filter(function(x){return!q.some(function(y){return y.id===x.id&&y.done})});LOutSet(rest);LBusy=!1;if(rest.some(function(x){return!q.some(function(y){return y.id===x.id})}))setTimeout(LFlush,50)},function(){LBusy=!1})}
 function LQ(a,d,adm){if(!LApi())return Promise.resolve();var it={id:Date.now()+"-"+Math.random().toString(36).slice(2,6),a:a,d:d,adm:!!adm},l=LOutGet();l.push(it);if(l.length>40)l=l.slice(-40);if(!LOutSet(l)){var dd=Object.assign({},d);if(adm)dd.token=LTok();return LPost(a,dd)}return LFlush()}
 function LOwnersClean(l){return(Array.isArray(l)?l:[]).slice(0,5).map(function(o){var c=Object.assign({},o);delete c.password;return c})}
-function LOwners(l){if(!LApi())return;LQ("owner",{owners:LOwnersClean(l)},!1)}
-function LSub(e){if(!LApi()||!e)return;LQ("submit",{submission:e,owners:LOwnersClean(Am())},!1)}
+function LOwners(l){return}
+function LSub(e){if(!LApi()||!e)return;LQ("submit",{submission:e,owners:[]},!1)}
 
 
 function LPushList(){}

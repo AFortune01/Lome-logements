@@ -73,3 +73,15 @@ document.addEventListener('click', function (e) {
     }, 120);
   }
 })();
+
+
+/* V38 : on efface UNE FOIS les anciennes listes de comptes gardées dans ce téléphone (elles faisaient réapparaître d'anciens comptes) */
+(function () {
+  try {
+    if (localStorage.getItem('lome_clean_v38')) return;
+    localStorage.removeItem('lome_registered_owners_v2');
+    localStorage.removeItem('lome_registered_owners_v1');
+    if (!localStorage.getItem('lome_owner_token_v1')) { localStorage.removeItem('lome_current_owner_session_v2'); localStorage.removeItem('lome_current_owner_session_v1'); }
+    localStorage.setItem('lome_clean_v38', '1');
+  } catch (e) {}
+})();
