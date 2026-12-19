@@ -177,7 +177,7 @@ function openAd(x){
       busy(this,function(){return post("owner_mod_submit",{sessionToken:tok(),requestId:mod.id,listing:n})}).then(function(r){if(r&&r.ok){closeSheet();loadDash()}else alert(errMsg(r))})}}}
 
 /* ---------- guide ---------- */
-function guide(){var P=Number(S.settings.priceStandardAd||1500),F=Number(S.settings.priceFeaturedAd||3000);
+function guide(){var P=Number(S.settings.priceStandardAd||500),F=Number(S.settings.priceFeaturedAd||1000);
  return[
  ["Bienvenue dans votre espace privé","<p>Cet espace est <b>à vous seul</b>. Personne d'autre ne voit vos informations. Il s'est ouvert parce que l'administrateur a confirmé votre numéro WhatsApp.</p><p>Vous y faites tout : <b>publier un bien</b>, <b>suivre le statut</b> de vos annonces, gérer votre <b>sécurité</b> et voir votre <b>profil</b>.</p><p>Même sans annonce, l'espace est ouvert : il est simplement vide.</p>"],
  ["Publier un bien","<ol class='steps'><li>Appuyez sur <b>« Publier un bien »</b> (bouton doré en haut de « Mes annonces »).</li><li>Choisissez <b>À louer</b> ou <b>À vendre</b>, puis le type de bien (maison, studio, appartement, terrain…).</li><li>Remplissez : titre, prix, quartier, description, caractéristiques.</li><li>Ajoutez de vraies photos : la <b>façade d'abord</b>, puis l'intérieur.</li><li>Envoyez. L'annonce est <b>En attente</b>.</li></ol><p class='muted'>Exemple : « Maison à vendre à Lomé, 3 chambres, cour, quartier Agoè ».</p>"],

@@ -1,0 +1,4 @@
+LOMÉ-LOGEMENTS — PUBLIC V39 (base V38) — serveur : Code-V13.gs
+Nouveaux tarifs : annonce standard 500 FCFA, annonce vedette 1 000 FCFA.
+Anciens tarifs supprimés : formulaire de dépôt, message WhatsApp de paiement, FAQ, bouton Publier, valeurs par défaut, page espace privé.
+(Le « Forfait visite » est un autre service : inchangé.)
