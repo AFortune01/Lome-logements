@@ -1,0 +1,6 @@
+LOMÉ-LOGEMENTS PUBLIC V41
+- Correction critique de connexion : le formulaire public transmettait le nom complet à l'écran mais ne l'envoyait pas à l'API owner_login. Le serveur V14/V15 exige ce nom.
+- Le nom complet saisi est désormais envoyé avec le numéro et le mot de passe.
+- Messages explicites en cas de nom manquant, nom différent ou erreur serveur.
+- Espace-pro : libellés du code de secours clarifiés. Le code existant ne peut pas être relu car seul son hash est stocké ; le titulaire peut en générer un nouveau, l'afficher et le copier dans Sécurité.
+- Logo officiel conservé sans retouche du fichier logo-lome-logement.png.
