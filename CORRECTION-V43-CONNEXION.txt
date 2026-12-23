@@ -1,0 +1,9 @@
+LOMÉ-LOGEMENTS — VERSION PUBLIQUE V43
+
+Correction : après une connexion réussie d’un propriétaire, agent ou démarcheur, la navigation vers /espace-pro.html se fait immédiatement. La fenêtre intermédiaire « Espace Propriétaires, Agents & Démarcheurs » ne reste plus affichée pendant l’attente de 900 ms.
+
+Le même comportement immédiat est appliqué au parcours de création d’un nouveau mot de passe après réinitialisation de sécurité.
+
+Aucun compte, aucune annonce, aucune photo et aucune donnée Google Sheets n’a été supprimé ou modifié. Le code Apps Script et le dépôt administrateur ne nécessitent pas de changement pour cette correction.
+
+Déploiement : remplacer le contenu du dépôt public par le contenu de ce ZIP, puis attendre la mise à jour Pages. Tester avec un compte propriétaire/agent confirmé. Après connexion, l’utilisateur doit arriver directement sur « Mes annonces » dans son espace privé.
