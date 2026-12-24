@@ -141,7 +141,7 @@ function loadDash(){
   $("#app").innerHTML='';
   var t=tok();if(!t){viewLogin();return}
   post("owner_dashboard",{sessionToken:t}).then(function(r){
-    if(!(r&&r.ok&&r.owner)){setTok("");viewLogin(r&&r.error&&r.error!=="session_expired"?msg(errMsg(r)):"");return}
+    if(!(r&&r.ok&&r.owner)){if(!r||r.error!=="session_expired"){$("#app").innerHTML=msg("Connexion au serveur impossible. Votre session reste ouverte.")+'<button class="btn gold block" onclick="location.reload()">Réessayer</button>';return}setTok("");try{localStorage.removeItem(SESSV2)}catch(x){}viewLogin(r&&r.error&&r.error!=="session_expired"?msg(errMsg(r)):"");return}
     S.owner=r.owner;S.listings=r.listings||[];S.subs=r.submissions||[];S.mods=r.modificationRequests||[];syncBundle(r.owner);
     $("#hOut").hidden=false;$("#hName").textContent=(r.owner.fullName||"Mon espace");$("#hSub").textContent=r.owner.verificationStatus==="verifie"?"✔ Compte vérifié":"✔ Numéro confirmé";
     var go=/[?&]guide=1/.test(location.search);if(go)S.tab="guide";
@@ -162,9 +162,13 @@ var ST={pending:["En attente","c-warn","L'équipe LOMÉ-LOGEMENTS va vérifier v
 function typeLabel(p){var c=CAT[p.category]||"Logement",o=p.offerType==="vendre"?" à vendre":p.offerType==="louer"?" à louer":"";return c+o}
 function priceLabel(p){var sale=p.offerType==="vendre"||(p.offerType!=="louer"&&(p.category==="terrain"||(p.category==="maison"&&p.price>=5e6)));return fmt(p.price)+" FCFA"+(sale?"":" / mois")}
 function thumb(p){var u=p.photos&&p.photos[0]&&(p.photos[0].url||p.photos[0]);if(typeof u==="string"&&u&&u.indexOf("data:")!==0)return'style="background-image:url('+"'"+esc(u)+"'"+')"';return""}
+function offer(){var o=S.owner,end=Date.parse(o.promoTrialEnd);if(!end||end<Date.now())return"";
+  var day=864e5,start=end-90*day,m=Math.min(3,Math.floor((Date.now()-start)/(30*day))+1),open=3*Math.max(1,m),used=o.freeListingsUsed||0;
+  var cells=[0,1,2].map(function(i){return'<div style="flex:1;text-align:center;padding:8px;border-radius:10px;border:1px '+(i<m?"solid #22c55e":"dashed #475569")+'"><small>Mois '+(i+1)+'</small><br><b>'+(i<m?"3 gratuites":"Dès le "+new Date(start+i*30*day).toLocaleDateString("fr-FR",{day:"numeric",month:"short"}))+"</b></div>"}).join("");
+  return'<div class="card" style="margin-top:12px;border:2px solid #C69214"><h3>🎁 Offre de lancement</h3><p><b>'+Math.max(0,open-used)+' annonce(s) gratuite(s) disponible(s)</b><br><span class="muted">Utilisées : '+used+" sur "+open+" · "+Math.ceil((end-Date.now())/day)+" jours restants, fin le "+esc(dfr(o.promoTrialEnd))+'</span></p><div style="display:flex;gap:8px">'+cells+'</div><p class="muted">Les annonces gratuites non utilisées sont reportées au mois suivant.</p></div>'}
 function viewAds(){
   var it=items(),h='<button class="btn gold big block blink" id="pub">＋ Publier un bien</button>';
-  if(S.owner.promoTrialEnd){var left=Math.max(0,3-(S.owner.freeListingsUsed||0));h+='<div class="msg info" style="margin-top:12px">🎁 Offre de lancement : annonces gratuites chaque mois jusqu\'au '+esc(dfr(S.owner.promoTrialEnd))+'.</div>'}
+  h+=offer();
   h+='<h2>Mes annonces ('+it.length+')</h2>';
   if(!it.length)h+='<div class="card empty"><div class="e">🏠</div><h3>Votre espace est vide pour le moment</h3><p class="muted">Vous n\'avez pas encore déposé d\'annonce. Appuyez sur <b>« Publier un bien »</b> pour commencer. Ensuite, vous suivrez ici le statut de chaque annonce : En attente, En ligne, Refusée…</p><button class="btn" id="g0">📖 Lire le guide</button></div>';
   it.forEach(function(x,i){var s=ST[x.st],p=x.p;h+='<div class="card ad" data-i="'+i+'"><div class="ph" '+thumb(p)+'>'+(thumb(p)?"":"🏠")+'</div><div class="b"><b>'+esc(p.title||"Annonce")+'</b><span class="chip '+s[1]+'">'+s[0]+'</span><div class="m" style="margin-top:6px">'+esc(typeLabel(p))+" · "+esc(priceLabel(p))+(p.neighborhood?" · "+esc(p.neighborhood):"")+"</div></div></div>"});
@@ -239,7 +243,7 @@ function viewProf(note,edit){
 
 /* ---------- démarrage ---------- */
 document.addEventListener("click",function(e){var b=e.target.closest("[data-show]");if(b){var i=document.getElementById(b.dataset.show);i.type=i.type==="password"?"text":"password";b.textContent=i.type==="password"?"Voir":"Cacher"}});
-$("#hOut").onclick=function(){setTok("");try{localStorage.removeItem(SESSV2)}catch(e){}S.owner=null;viewLogin(msg("Vous êtes déconnecté.","ok"))};
+$("#hOut").onclick=function(){post("owner_logout",{sessionToken:tok()});setTok("");try{localStorage.removeItem(SESSV2)}catch(e){}S.owner=null;viewLogin(msg("Vous êtes déconnecté.","ok"))};
 fetch(API+"?action=public&t="+Date.now(),{redirect:"follow"}).then(function(r){return r.json()}).then(function(d){S.settings=(d&&(d.siteSettings||d.settings))||{}}).catch(function(){}).then(function(){var q=location.search,nv=/[?&]nouveau=1/.test(q),tel=(q.match(/[?&]tel=(\d+)/)||[])[1]||"";if(!tok()&&nv)viewNewPassword(tel);else if(tok())loadDash();else viewLogin()});
 })();
 </script>
