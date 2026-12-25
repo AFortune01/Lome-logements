@@ -245,6 +245,8 @@ openAd=function(x){_open(x);var box=$(".sheet .in");if(!box)return;
 viewProf=function(n,ed){_prof(n,ed);$("#app").insertAdjacentHTML("beforeend",'<div class="card"><label>Nom complet (utilisé pour vous connecter)</label><input id="fn" value="'+esc(S.owner.fullName||"")+'"><button class="btn gold block" id="fnb" style="margin-top:10px">Enregistrer le nom</button></div>');
   $("#fnb").onclick=function(){var p=Object.assign({},S.owner,{fullName:$("#fn").value.trim()});if(p.fullName.length<3)return;busy(this,function(){return post("owner_profile_save",{sessionToken:tok(),profile:p})}).then(function(r){if(r&&r.ok)loadDash();else alert(errMsg(r))})}};
 var ROLES={proprietaire:"Propriétaire",agent:"Agent immobilier",demarcheur:"Démarcheur"};
+var _ads2=viewAds;
+viewAds=function(){_ads2();var h=S.listings.filter(function(l){return l.assignNote}).map(function(l){return msg("📌 <b>"+esc(l.title)+"</b> : "+esc(l.assignNote))}).join("");$("#app").insertAdjacentHTML("afterbegin",h)};
 var _prof2=viewProf;
 viewProf=function(n,ed){_prof2(n,ed);$("#app").insertAdjacentHTML("beforeend",'<div class="card"><label>Vous êtes</label><select id="rl" style="width:100%;padding:12px"><option value="">— Choisir —</option>'+Object.keys(ROLES).map(function(k){return'<option value="'+k+'"'+(S.owner.role===k?" selected":"")+'>'+ROLES[k]+"</option>"}).join("")+'</select><button class="btn gold block" id="rlb" style="margin-top:10px">Enregistrer ma catégorie</button></div>');
   $("#rlb").onclick=function(){var p=Object.assign({},S.owner,{role:$("#rl").value});if(!p.role)return;busy(this,function(){return post("owner_profile_save",{sessionToken:tok(),profile:p})}).then(function(r){if(r&&r.ok)loadDash();else alert(errMsg(r))})}};
