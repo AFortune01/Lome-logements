@@ -46,6 +46,12 @@ dl.kv{display:grid;grid-template-columns:130px 1fr;gap:8px 10px;margin:0}dl.kv d
 .steps li{margin:6px 0}.dots{display:flex;gap:6px;justify-content:center;margin:10px 0}.dots i{width:8px;height:8px;border-radius:50%;background:var(--line)}.dots i.on{background:var(--gold)}
 a{color:var(--info)}.spin{display:inline-block;width:18px;height:18px;border:3px solid #ffffff55;border-top-color:#fff;border-radius:50%;animation:sp .8s linear infinite;vertical-align:middle}@keyframes sp{to{transform:rotate(360deg)}}
 </style>
+<style>:root:not([data-mode=dark]){--bg:#f3f6ff;--card:#fff;--card2:#eef2ff;--line:#d5ddf3;--tx:#14213d;--mut:#4f5d7a;--gold2:#8a5a00;color-scheme:light}
+:root:not([data-mode=dark]) body{background:var(--bg);color:var(--tx)}
+:root:not([data-mode=dark]) :is(.tabs,#tabs,input,select,textarea){background:#fff;color:#14213d}
+:root:not([data-mode=dark]) .card{box-shadow:0 6px 18px #3b51a01f;border-top:4px solid #7c3aed}
+:root:not([data-mode=dark]) #hName{color:#fff}
+:root:not([data-mode=dark]) :is(.msg.bad,.bad.msg){background:#fde8e8;color:#8f1d1d;border-color:#ef4444}</style>
 </head>
 <body>
 <header class="top"><img src="/logo-lome-logement.png" alt="LOMÉ-LOGEMENTS"><div class="t"><b id="hName">Mon espace privé</b><small id="hSub">Propriétaires, Agents &amp; Démarcheurs</small></div><button class="btn sm" id="hOut" hidden>Déconnexion</button></header>
@@ -266,7 +272,12 @@ openAd=function(x){_open3(x);var box=$(".sheet .in");if(!box)return;var add=func
     if(!x.p.hidden){var deal=x.p.offerType==="vendre"?"vendu":"loue",w=S.mods.some(function(m){return m.status==="deal_pending"&&String(m.listingId)===String(x.id)});
       var b=add(w?"En attente de validation":"🤝 Déclarer "+(deal==="vendu"?"vendu":"loué"),function(){if(confirm("Confirmer ? L'annonce sera retirée après validation."))busy(b,function(){return post("owner_deal",{sessionToken:tok(),id:x.id,deal:deal})}).then(function(r){if(r&&r.ok){closeSheet();loadDash()}else alert(errMsg(r))})});b.disabled=w}}};
 var _ads3=viewAds;
-viewAds=function(){_ads3();if((S.msgs||[]).length)$("#app").insertAdjacentHTML("afterbegin",'<div class="card"><h3>✉️ Messages de LOMÉ-LOGEMENTS</h3>'+S.msgs.slice(0,5).map(function(m){return"<p>"+esc(m.text)+'<br><small class="muted">'+esc(dfr(m.date))+"</small></p>"}).join("")+"</div>")};
+viewAds=function(){_ads3();var l=(S.msgs||[]).slice(0,10).reverse();
+  $("#app").insertAdjacentHTML("afterbegin",'<div class="card"><h3>💬 Discussion avec LOMÉ-LOGEMENTS</h3>'+l.map(function(m){var me=m.from==="owner";return'<div style="margin:6px 0;padding:8px 12px;border-radius:14px;max-width:85%;background:'+(me?"#2563eb;margin-left:auto":"#7c3aed")+';color:#fff">'+esc(m.text)+"<br><small>"+(me?"Vous":"Administration")+" · "+esc(dfr(m.date))+"</small></div>"}).join("")+'<textarea id="cm" rows="2" placeholder="Votre message"></textarea><button class="btn gold block" id="cs">Envoyer</button></div>');
+  $("#cs").onclick=function(){var t=$("#cm").value.trim();if(!t)return;busy(this,function(){return post("owner_message",{sessionToken:tok(),text:t})}).then(function(r){if(r&&r.ok)loadDash();else alert(errMsg(r))})}};
+(function(){var R=document.documentElement,K="lome_mode",b=document.createElement("button");b.type="button";b.style.cssText="position:fixed;right:12px;bottom:14px;z-index:50;border:0;border-radius:30px;padding:12px 16px;background:#7c3aed;color:#fff;font-weight:700";
+  function set(m){R.setAttribute("data-mode",m);b.textContent=m==="dark"?"☀️ Clair":"🌙 Sombre";try{localStorage.setItem(K,m)}catch(e){}}
+  var m="light";try{m=localStorage.getItem(K)||"light"}catch(e){}set(m);b.onclick=function(){set(R.getAttribute("data-mode")==="dark"?"light":"dark")};document.body.appendChild(b)})();
 fetch(API+"?action=public&t="+Date.now(),{redirect:"follow"}).then(function(r){return r.json()}).then(function(d){S.settings=(d&&(d.siteSettings||d.settings))||{}}).catch(function(){}).then(function(){var q=location.search,nv=/[?&]nouveau=1/.test(q),tel=(q.match(/[?&]tel=(\d+)/)||[])[1]||"";if(!tok()&&nv)viewNewPassword(tel);else if(tok())loadDash();else viewLogin()});
 })();
 </script>
