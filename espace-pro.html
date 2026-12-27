@@ -129,7 +129,7 @@ function loadDash(){
   var t=tok();if(!t){viewLogin();return}
   post("owner_dashboard",{sessionToken:t}).then(function(r){
     if(!(r&&r.ok&&r.owner)){if(!r||r.error!=="session_expired"){$("#app").innerHTML=msg("Connexion au serveur impossible. Votre session reste ouverte.")+'<button class="btn gold block" onclick="location.reload()">Réessayer</button>';return}setTok("");try{localStorage.removeItem(SESSV2)}catch(x){}viewLogin(r&&r.error&&r.error!=="session_expired"?msg(errMsg(r)):"");return}
-    S.owner=r.owner;S.listings=r.listings||[];S.subs=r.submissions||[];S.mods=r.modificationRequests||[];syncBundle(r.owner);
+    S.owner=r.owner;S.listings=r.listings||[];S.subs=r.submissions||[];S.mods=r.modificationRequests||[];syncBundle(r.owner);S.msgs=r.messages||[];S.cnt=r.counts||{};
     $("#hOut").hidden=false;$("#hName").textContent=(r.owner.fullName||"Mon espace");$("#hSub").textContent=r.owner.verificationStatus==="verifie"?"✔ Compte vérifié":"✔ Numéro confirmé";
     var go=/[?&]guide=1/.test(location.search);if(go)S.tab="guide";
     renderTabs();render()})}
@@ -250,6 +250,23 @@ viewAds=function(){_ads2();var h=S.listings.filter(function(l){return l.assignNo
 var _prof2=viewProf;
 viewProf=function(n,ed){_prof2(n,ed);$("#app").insertAdjacentHTML("beforeend",'<div class="card"><label>Vous êtes</label><select id="rl" style="width:100%;padding:12px"><option value="">— Choisir —</option>'+Object.keys(ROLES).map(function(k){return'<option value="'+k+'"'+(S.owner.role===k?" selected":"")+'>'+ROLES[k]+"</option>"}).join("")+'</select><button class="btn gold block" id="rlb" style="margin-top:10px">Enregistrer ma catégorie</button></div>');
   $("#rlb").onclick=function(){var p=Object.assign({},S.owner,{role:$("#rl").value});if(!p.role)return;busy(this,function(){return post("owner_profile_save",{sessionToken:tok(),profile:p})}).then(function(r){if(r&&r.ok)loadDash();else alert(errMsg(r))})}};
+/* V48 */
+var PAY={paye:"Payée",attente:"Paiement en attente",gratuit:"Gratuite"};
+function shrink(f){return new Promise(function(ok){var i=new Image();i.onload=function(){var k=Math.min(1,1280/Math.max(i.width,i.height)),c=document.createElement("canvas");c.width=i.width*k;c.height=i.height*k;c.getContext("2d").drawImage(i,0,0,c.width,c.height);URL.revokeObjectURL(i.src);ok(c.toDataURL("image/jpeg",.8))};i.onerror=function(){ok("")};i.src=URL.createObjectURL(f)})}
+function fix(x){var p=x.p,f=function(l,id,v,t){return"<label>"+l+'</label><input id="'+id+'" type="'+(t||"text")+'" value="'+esc(v==null?"":v)+'">'};
+  var d=sheet("<h2>Corriger et resoumettre</h2>"+msg("<b>Motif du refus :</b> "+esc(x.notes||"non précisé"),"bad")+'<label>Offre</label><select id="ro"><option value="louer">À louer</option><option value="vendre">À vendre</option></select>'+f("Titre","rt",p.title)+f("Prix (FCFA)","rp",p.price,"number")+'<div id="rcw">'+f("Caution (mois)","rc",p.cautionMonths,"number")+"</div>"+f("Quartier","rq",p.neighborhood)+'<label>Description</label><textarea id="rd" rows="5">'+esc(p.description||"")+'</textarea><label>Nouvelles photos (facultatif, remplacent les anciennes)</label><input id="rf" type="file" accept="image/*" multiple><button class="btn gold block" id="rs">Resoumettre</button><button class="btn block" id="rx">Annuler</button>');
+  var o=$("#ro",d);o.value=p.offerType==="vendre"?"vendre":"louer";(o.onchange=function(){$("#rcw",d).hidden=o.value==="vendre"})();
+  $("#rx",d).onclick=closeSheet;
+  $("#rs",d).onclick=function(){var t=$("#rt",d),pr=$("#rp",d),bad=t.value.trim().length<5?t:!(pr.value>0)?pr:null;if(bad){alert(bad===t?"Titre : 5 caractères minimum.":"Indiquez le prix.");bad.scrollIntoView({block:"center"});bad.focus();return}
+    var b=this;busy(b,function(){return Promise.all([].slice.call($("#rf",d).files,0,8).map(shrink)).then(function(ph){return post("owner_resubmit",{sessionToken:tok(),id:x.id,fields:{offerType:o.value,title:t.value,price:pr.value,cautionMonths:$("#rc",d).value,neighborhood:$("#rq",d).value,description:$("#rd",d).value,photos:ph.filter(Boolean)}})})}).then(function(r){if(r&&r.ok){closeSheet();loadDash()}else alert(errMsg(r))})}}
+var _open3=openAd;
+openAd=function(x){_open3(x);var box=$(".sheet .in");if(!box)return;var add=function(label,fn){var b=document.createElement("button");b.className="btn gold block";b.style.marginTop="10px";b.textContent=label;b.onclick=fn;box.appendChild(b);return b};
+  if(x.st==="rejected")add("✏️ Corriger et resoumettre",function(){closeSheet();fix(x)});
+  if(x.kind==="live"){var c=(S.cnt||{})[x.id]||{v:0,w:0};box.insertAdjacentHTML("afterbegin",msg("👁 "+c.v+" vue(s) · 💬 "+c.w+" contact(s) WhatsApp<br>Paiement : "+(PAY[x.p.pay]||"non renseigné")));
+    if(!x.p.hidden){var deal=x.p.offerType==="vendre"?"vendu":"loue",w=S.mods.some(function(m){return m.status==="deal_pending"&&String(m.listingId)===String(x.id)});
+      var b=add(w?"En attente de validation":"🤝 Déclarer "+(deal==="vendu"?"vendu":"loué"),function(){if(confirm("Confirmer ? L'annonce sera retirée après validation."))busy(b,function(){return post("owner_deal",{sessionToken:tok(),id:x.id,deal:deal})}).then(function(r){if(r&&r.ok){closeSheet();loadDash()}else alert(errMsg(r))})});b.disabled=w}}};
+var _ads3=viewAds;
+viewAds=function(){_ads3();if((S.msgs||[]).length)$("#app").insertAdjacentHTML("afterbegin",'<div class="card"><h3>✉️ Messages de LOMÉ-LOGEMENTS</h3>'+S.msgs.slice(0,5).map(function(m){return"<p>"+esc(m.text)+'<br><small class="muted">'+esc(dfr(m.date))+"</small></p>"}).join("")+"</div>")};
 fetch(API+"?action=public&t="+Date.now(),{redirect:"follow"}).then(function(r){return r.json()}).then(function(d){S.settings=(d&&(d.siteSettings||d.settings))||{}}).catch(function(){}).then(function(){var q=location.search,nv=/[?&]nouveau=1/.test(q),tel=(q.match(/[?&]tel=(\d+)/)||[])[1]||"";if(!tok()&&nv)viewNewPassword(tel);else if(tok())loadDash();else viewLogin()});
 })();
 </script>
