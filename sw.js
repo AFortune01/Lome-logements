@@ -1,3 +1,8 @@
+/* hors ligne : photos déjà vues et dernières annonces */
+self.addEventListener("fetch",function(e){var r=e.request,u=new URL(r.url);if(r.method!=="GET")return;
+if(u.origin===location.origin&&u.pathname==="/maj.js"){e.respondWith(caches.open("lome-donnees").then(function(c){return fetch(r).then(function(x){if(x.ok)c.put("maj",x.clone());return x}).catch(function(){return c.match("maj").then(function(m){return m||Response.error()})})}));return}
+if(u.hostname==="script.google.com"&&u.searchParams.get("action")==="public"){e.respondWith(caches.open("lome-donnees").then(function(c){return fetch(r).then(function(x){if(x.ok)c.put("annonces",x.clone());return x}).catch(function(){return c.match("annonces").then(function(m){return m||Response.error()})})}));return}
+if(u.hostname==="lh3.googleusercontent.com"||(u.origin===location.origin&&/\.(jpe?g|png|webp)$/i.test(u.pathname))){e.respondWith(caches.open("lome-photos").then(function(c){return c.match(r.url).then(function(m){return m||fetch(r.url,{mode:"cors",credentials:"omit"}).then(function(x){if(x.ok){c.put(r.url,x.clone());c.keys().then(function(k){if(k.length>150)c.delete(k[0])})}return x}).catch(function(){return fetch(r)})})}))}});
 /**
  * Copyright 2018 Google Inc. All Rights Reserved.
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -129,13 +134,13 @@ define(['./workbox-7e5eb42b'], (function (workbox) { 'use strict';
     "revision": "1a8cc07008708354249e0b9ac5734eac"
   }, {
     "url": "index.html",
-    "revision": "2c58d1ba490386f958399cefd425b9dd"
+    "revision": "2719bb7111b4968118f0c8776d71f1d8"
   }, {
     "url": "index-LLP34.css",
     "revision": "2d847606a809b3d19f8b3e93933dcb22"
   }, {
-    "url": "index-V47lome.js",
-    "revision": "ebcfa4ea21fbce2fc2694704ce011aac"
+    "url": "index-V54lome.js",
+    "revision": "49f7d1c23b4525fb63e8de1c072d9061"
   }, {
     "url": "favicon.ico",
     "revision": "afeb3fafff32b07499ad39cab88182e2"

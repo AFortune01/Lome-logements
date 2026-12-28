@@ -52,11 +52,14 @@ a{color:var(--info)}.spin{display:inline-block;width:18px;height:18px;border:3px
 :root:not([data-mode=dark]) .card{box-shadow:0 6px 18px #3b51a01f;border-top:4px solid #7c3aed}
 :root:not([data-mode=dark]) #hName{color:#fff}
 :root:not([data-mode=dark]) :is(.msg.bad,.bad.msg){background:#fde8e8;color:#8f1d1d;border-color:#ef4444}</style>
+<style>html{background:#f3f6ff}.wel{text-align:center;padding:44px 16px}.wel h1{font-size:34px;margin:8px 0;color:#7c3aed}</style>
+<script>window.lomeWel=function(){var n="";try{n=JSON.parse(localStorage.getItem("lome_current_owner_session_v2")).fullName||""}catch(e){}n=n.replace(/[<>&]/g,"");return'<div class="wel"><div style="font-size:48px">👋</div><p>Bienvenue</p><h1>'+n+'</h1><p>Heureux de vous revoir dans votre espace privé.</p></div>'}</script>
+<script defer src="/maj.js"></script>
 </head>
 <body>
 <header class="top"><img src="/logo-lome-logement.png" alt="LOMÉ-LOGEMENTS"><div class="t"><b id="hName">Mon espace privé</b><small id="hSub">Propriétaires, Agents &amp; Démarcheurs</small></div><button class="btn sm" id="hOut" hidden>Déconnexion</button></header>
 <div id="tabs" class="tabs" hidden></div>
-<div class="wrap" id="app"><div style="text-align:center;padding:40px"><span class="spin"></span></div></div>
+<div class="wrap" id="app"><script>document.write(lomeWel())</script></div>
 <script>
 (function(){
 "use strict";
@@ -131,7 +134,7 @@ function viewShowCode(code,title,sub,next){
 
 /* ---------- espace ---------- */
 function loadDash(){
-  $("#app").innerHTML='<div style="text-align:center;padding:40px"><span class="spin"></span></div>';
+  $("#app").innerHTML=lomeWel();
   var t=tok();if(!t){viewLogin();return}
   post("owner_dashboard",{sessionToken:t}).then(function(r){
     if(!(r&&r.ok&&r.owner)){if(!r||r.error!=="session_expired"){$("#app").innerHTML=msg("Connexion au serveur impossible. Votre session reste ouverte.")+'<button class="btn gold block" onclick="location.reload()">Réessayer</button>';return}setTok("");try{localStorage.removeItem(SESSV2)}catch(x){}viewLogin(r&&r.error&&r.error!=="session_expired"?msg(errMsg(r)):"");return}
@@ -259,18 +262,25 @@ viewProf=function(n,ed){_prof2(n,ed);$("#app").insertAdjacentHTML("beforeend",'<
 /* V48 */
 var PAY={paye:"Payée",attente:"Paiement en attente",gratuit:"Gratuite"};
 function shrink(f){return new Promise(function(ok){var i=new Image();i.onload=function(){var k=Math.min(1,1280/Math.max(i.width,i.height)),c=document.createElement("canvas");c.width=i.width*k;c.height=i.height*k;c.getContext("2d").drawImage(i,0,0,c.width,c.height);URL.revokeObjectURL(i.src);ok(c.toDataURL("image/jpeg",.8))};i.onerror=function(){ok("")};i.src=URL.createObjectURL(f)})}
-function fix(x){var p=x.p,f=function(l,id,v,t){return"<label>"+l+'</label><input id="'+id+'" type="'+(t||"text")+'" value="'+esc(v==null?"":v)+'">'};
-  var d=sheet("<h2>Corriger et resoumettre</h2>"+msg("<b>Motif du refus :</b> "+esc(x.notes||"non précisé"),"bad")+'<label>Offre</label><select id="ro"><option value="louer">À louer</option><option value="vendre">À vendre</option></select>'+f("Titre","rt",p.title)+f("Prix (FCFA)","rp",p.price,"number")+'<div id="rcw">'+f("Caution (mois)","rc",p.cautionMonths,"number")+"</div>"+f("Quartier","rq",p.neighborhood)+'<label>Description</label><textarea id="rd" rows="5">'+esc(p.description||"")+'</textarea><label>Nouvelles photos (facultatif, remplacent les anciennes)</label><input id="rf" type="file" accept="image/*" multiple><button class="btn gold block" id="rs">Resoumettre</button><button class="btn block" id="rx">Annuler</button>');
+var SLOTS=["Façade","Entrée / cour","Salon","Chambre","Cuisine","Douche / WC","Autre"];
+function fix(x,mode){var p=x.p,pics=(p.photos||[]).slice(),f=function(l,id,v,t){return"<label>"+l+'</label><input id="'+id+'" type="'+(t||"text")+'" value="'+esc(v==null?"":v)+'">'};
+  var d=sheet("<h2>Corriger et resoumettre</h2>"+msg("<b>Motif du refus :</b> "+esc(x.notes||"non précisé"),"bad")+'<label>Offre</label><select id="ro"><option value="louer">À louer</option><option value="vendre">À vendre</option></select>'+f("Titre","rt",p.title)+f("Prix (FCFA)","rp",p.price,"number")+'<div id="rcw">'+f("Caution (mois)","rc",p.cautionMonths,"number")+"</div>"+f("Quartier","rq",p.neighborhood)+'<label>Description</label><textarea id="rd" rows="5">'+esc(p.description||"")+'</textarea><label>Photos, dans l\'ordre : de la façade vers l\'intérieur</label><div id="pl"></div>'+SLOTS.map(function(s,i){return"<label>"+(i+1)+". Ajouter : "+s+'</label><input class="slot" type="file" accept="image/*" multiple>'}).join("")+'<button class="btn gold block" id="rs">Resoumettre</button><button class="btn block" id="rx">Annuler</button>');
   var o=$("#ro",d);o.value=p.offerType==="vendre"?"vendre":"louer";(o.onchange=function(){$("#rcw",d).hidden=o.value==="vendre"})();
   $("#rx",d).onclick=closeSheet;
+  function draw(){$("#pl",d).innerHTML=pics.map(function(s,i){return'<div style="display:flex;gap:8px;align-items:center;margin:6px 0"><b>'+(i+1)+'</b><img src="'+esc(s)+'" style="width:72px;height:54px;object-fit:cover;border-radius:8px"><button type="button" class="btn" data-u="'+i+'">▲</button><button type="button" class="btn" data-d="'+i+'">✕</button></div>'}).join("")}
+  draw();$("#pl",d).onclick=function(ev){var b=ev.target.closest("button");if(!b)return;var u=b.getAttribute("data-u");if(u!==null&&+u>0){var t=pics[u-1];pics[u-1]=pics[u];pics[u]=t}var k=b.getAttribute("data-d");if(k!==null)pics.splice(+k,1);draw()};
+  [].forEach.call(d.querySelectorAll(".slot"),function(inp){inp.onchange=function(){Promise.all([].slice.call(inp.files).map(shrink)).then(function(n){pics=pics.concat(n.filter(Boolean)).slice(0,20);inp.value="";draw()})}});
   $("#rs",d).onclick=function(){var t=$("#rt",d),pr=$("#rp",d),bad=t.value.trim().length<5?t:!(pr.value>0)?pr:null;if(bad){alert(bad===t?"Titre : 5 caractères minimum.":"Indiquez le prix.");bad.scrollIntoView({block:"center"});bad.focus();return}
-    var b=this;busy(b,function(){return Promise.all([].slice.call($("#rf",d).files,0,8).map(shrink)).then(function(ph){return post("owner_resubmit",{sessionToken:tok(),id:x.id,fields:{offerType:o.value,title:t.value,price:pr.value,cautionMonths:$("#rc",d).value,neighborhood:$("#rq",d).value,description:$("#rd",d).value,photos:ph.filter(Boolean)}})})}).then(function(r){if(r&&r.ok){closeSheet();loadDash()}else alert(errMsg(r))})}}
+    var f={offerType:o.value,title:t.value.trim(),price:+pr.value,cautionMonths:o.value==="vendre"?0:+$("#rc",d).value||0,neighborhood:$("#rq",d).value,description:$("#rd",d).value,photos:pics};
+    busy(this,function(){return mode==="mod"?post("owner_mod_submit",{sessionToken:tok(),requestId:x.mod.id,listing:Object.assign({},p,f)}):post("owner_resubmit",{sessionToken:tok(),id:x.id,fields:f})}).then(function(r){if(r&&r.ok){closeSheet();loadDash()}else alert(errMsg(r))})}}
 var _open3=openAd;
 openAd=function(x){_open3(x);var box=$(".sheet .in");if(!box)return;var add=function(label,fn){var b=document.createElement("button");b.className="btn gold block";b.style.marginTop="10px";b.textContent=label;b.onclick=fn;box.appendChild(b);return b};
   if(x.st==="rejected")add("✏️ Corriger et resoumettre",function(){closeSheet();fix(x)});
   if(x.kind==="live"){var c=(S.cnt||{})[x.id]||{v:0,w:0};box.insertAdjacentHTML("afterbegin",msg("👁 "+c.v+" vue(s) · 💬 "+c.w+" contact(s) WhatsApp<br>Paiement : "+(PAY[x.p.pay]||"non renseigné")));
-    if(!x.p.hidden){var deal=x.p.offerType==="vendre"?"vendu":"loue",w=S.mods.some(function(m){return m.status==="deal_pending"&&String(m.listingId)===String(x.id)});
-      var b=add(w?"En attente de validation":"🤝 Déclarer "+(deal==="vendu"?"vendu":"loué"),function(){if(confirm("Confirmer ? L'annonce sera retirée après validation."))busy(b,function(){return post("owner_deal",{sessionToken:tok(),id:x.id,deal:deal})}).then(function(r){if(r&&r.ok){closeSheet();loadDash()}else alert(errMsg(r))})});b.disabled=w}}};
+    if(!x.p.hidden){var sale=x.p.offerType==="vendre",word=sale?"Vendu":"Loué";
+      var send=function(btn,v,q){if(q&&!confirm(q))return;busy(btn,function(){return post("owner_deal",{sessionToken:tok(),id:x.id,deal:v})}).then(function(r){if(r&&r.ok){closeSheet();loadDash()}else alert(errMsg(r))})};
+      box.insertAdjacentHTML("beforeend",msg((x.p.rented?"🔴 Affiché « "+word+" » sur le site":"🟢 Disponible")+(x.p.confirmedAt?"<br><small>Confirmé le "+esc(dfr(x.p.confirmedAt))+"</small>":"")));
+      var b1=add("🟢 Disponible",function(){send(b1,"dispo")}),b2=add("🔴 "+word,function(){send(b2,sale?"vendu":"loue","Afficher « "+word+" » sur le site ?")})}}};
 var _ads3=viewAds;
 viewAds=function(){_ads3();var l=(S.msgs||[]).slice(0,10).reverse();
   $("#app").insertAdjacentHTML("afterbegin",'<div class="card"><h3>💬 Discussion avec LOMÉ-LOGEMENTS</h3>'+l.map(function(m){var me=m.from==="owner";return'<div style="margin:6px 0;padding:8px 12px;border-radius:14px;max-width:85%;background:'+(me?"#2563eb;margin-left:auto":"#7c3aed")+';color:#fff">'+esc(m.text)+"<br><small>"+(me?"Vous":"Administration")+" · "+esc(dfr(m.date))+"</small></div>"}).join("")+'<textarea id="cm" rows="2" placeholder="Votre message"></textarea><button class="btn gold block" id="cs">Envoyer</button></div>');
@@ -278,9 +288,17 @@ viewAds=function(){_ads3();var l=(S.msgs||[]).slice(0,10).reverse();
 (function(){var R=document.documentElement,K="lome_mode",b=document.createElement("button");b.type="button";b.style.cssText="position:fixed;right:12px;bottom:14px;z-index:50;border:0;border-radius:30px;padding:12px 16px;background:#7c3aed;color:#fff;font-weight:700";
   function set(m){R.setAttribute("data-mode",m);b.textContent=m==="dark"?"☀️ Clair":"🌙 Sombre";try{localStorage.setItem(K,m)}catch(e){}}
   var m="light";try{m=localStorage.getItem(K)||"light"}catch(e){}set(m);b.onclick=function(){set(R.getAttribute("data-mode")==="dark"?"light":"dark")};document.body.appendChild(b)})();
+var _open9=openAd;
+openAd=function(x){_open9(x);var box=$(".sheet .in");if(!box)return;
+  var s=$("#msub");if(s){s.textContent="✏️ Faire ma modification";s.onclick=function(){closeSheet();fix(x,"mod")}}
+  if(x.kind==="live"&&!$("#mreq")&&!s&&(!x.mod||x.mod.status==="changes_requested")){var b=document.createElement("button");b.className="btn gold block";b.textContent="✏️ Demander une modification";b.style.marginTop="10px";box.appendChild(b);
+    b.onclick=function(){var t=(prompt("Que voulez-vous modifier ?")||"").trim();if(t.length<5)return;busy(b,function(){return post("owner_mod_request",{sessionToken:tok(),listingId:x.id,message:t})}).then(function(r){if(r&&r.ok){closeSheet();loadDash()}else alert(errMsg(r))})}}};
+var _ads10=viewAds;
+viewAds=function(){_ads10();var v=0,w=0;Object.keys(S.cnt||{}).forEach(function(k){v+=S.cnt[k].v;w+=S.cnt[k].w});$("#app").insertAdjacentHTML("afterbegin",'<div class="card" style="display:flex;text-align:center"><div style="flex:1"><h2>'+v+'</h2>👁 Vues de vos fiches</div><div style="flex:1"><h2>'+w+'</h2>💬 Clics WhatsApp</div></div>')};
+var _ads9=viewAds;
+viewAds=function(){_ads9();$("#app").insertAdjacentHTML("afterbegin",'<div class="wel" style="padding:12px"><p style="margin:0">Bienvenue 👋</p><h1>'+esc(S.owner.fullName||"")+"</h1></div>")};
 fetch(API+"?action=public&t="+Date.now(),{redirect:"follow"}).then(function(r){return r.json()}).then(function(d){S.settings=(d&&(d.siteSettings||d.settings))||{}}).catch(function(){}).then(function(){var q=location.search,nv=/[?&]nouveau=1/.test(q),tel=(q.match(/[?&]tel=(\d+)/)||[])[1]||"";if(!tok()&&nv)viewNewPassword(tel);else if(tok())loadDash();else viewLogin()});
 })();
 </script>
-<script src="/maj.js"></script>
 </body>
 </html>
