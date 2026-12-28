@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Mon espace privé – LOMÉ-LOGEMENTS</title>
+<title>Mon espace privé – LOMÉ-LOGEMENTS V56</title>
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#0B3B70">
 <link rel="icon" href="/favicon-96x96.png">
@@ -15,7 +15,7 @@ body{padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
 .wrap{max-width:720px;margin:0 auto;padding:14px 14px 90px}
 header.top{background:linear-gradient(135deg,#0B3B70,#082a52);padding:12px 14px;display:flex;align-items:center;gap:12px;position:sticky;top:0;z-index:20;border-bottom:2px solid var(--gold)}
 header.top img{width:44px;height:44px;border-radius:10px;background:#fff;padding:2px}
-header.top .t{flex:1;min-width:0}header.top b{display:block;font-size:15px;line-height:1.2;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}header.top small{color:#bcd1f0;font-size:12px}
+header.top .t{flex:1;min-width:0}header.top .public-link{white-space:nowrap;text-decoration:none;font-size:12px;font-weight:800;color:#fff;border:1px solid #ffffff66;border-radius:10px;padding:8px 9px}header.top b{display:block;font-size:15px;line-height:1.2;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}header.top small{color:#bcd1f0;font-size:12px}
 h1{font-size:20px;margin:6px 0 10px}h2{font-size:17px;margin:16px 0 8px}h3{font-size:15px;margin:12px 0 6px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin:10px 0}
 .btn{appearance:none;border:0;border-radius:12px;padding:12px 16px;font:inherit;font-weight:700;cursor:pointer;background:var(--card2);color:var(--tx);border:1px solid var(--line);min-height:46px}
@@ -57,7 +57,7 @@ a{color:var(--info)}.spin{display:inline-block;width:18px;height:18px;border:3px
 <script defer src="/maj.js"></script>
 </head>
 <body>
-<header class="top"><img src="/logo-lome-logement.png" alt="LOMÉ-LOGEMENTS"><div class="t"><b id="hName">Mon espace privé</b><small id="hSub">Propriétaires, Agents &amp; Démarcheurs</small></div><button class="btn sm" id="hOut" hidden>Déconnexion</button></header>
+<header class="top"><img src="/logo-lome-logement.png" alt="LOMÉ-LOGEMENTS"><div class="t"><b id="hName">Mon espace privé</b><small id="hSub">Propriétaires, Agents &amp; Démarcheurs</small></div><a class="public-link" id="hPublic" href="/" hidden>Voir le site public</a><button class="btn sm" id="hOut" hidden>Déconnexion</button></header>
 <div id="tabs" class="tabs" hidden></div>
 <div class="wrap" id="app"><script>document.write(lomeWel())</script></div>
 <script>
@@ -66,7 +66,7 @@ a{color:var(--info)}.spin{display:inline-block;width:18px;height:18px;border:3px
 var API=window.LOME_API||"https://script.google.com/macros/s/AKfycbwchJVAB5a1Qm7-Oq6IKfH0uNezoRXCa_KYncTu-J7DO_9ErZrh5by4diClI2C_Bcz5/exec";
 var TK="lome_owner_token_v1",SESSV2="lome_current_owner_session_v2",LISTV2="lome_registered_owners_v2";
 var $=function(s,r){return(r||document).querySelector(s)};
-var S={owner:null,listings:[],subs:[],mods:[],tab:"ads",settings:{},gp:0,loading:true};
+var S={owner:null,listings:[],subs:[],mods:[],tab:"ads",settings:{},gp:0,loading:true,welcomeShown:false};
 var ERR={network:"Pas de connexion Internet. Réessayez.",bad_login:"Numéro ou mot de passe incorrect.",locked:"🔒 Trop d'essais : votre compte est bloqué. Contactez directement l'équipe LOMÉ-LOGEMENTS sur WhatsApp.",owner_locked:"🔒 Votre compte est bloqué après 3 erreurs. Contactez directement l'équipe LOMÉ-LOGEMENTS sur WhatsApp : il vérifiera que c'est bien vous et réinitialisera votre sécurité.",owner_access_pending:"Votre demande est bien reçue. Votre espace s'ouvrira dès que l'équipe LOMÉ-LOGEMENTS aura confirmé votre numéro WhatsApp.",recovery_limit:"Vous avez déjà généré votre code de secours deux fois. Contactez le service client LOMÉ-LOGEMENTS.",authorization_expired:"Votre autorisation de modification a expiré. Demandez une nouvelle autorisation au service client LOMÉ-LOGEMENTS.",owner_access_blocked:"Votre accès est suspendu. Contactez le service client LOMÉ-LOGEMENTS sur WhatsApp.",no_password:"Ce compte n'a pas encore de mot de passe.",bad_reset:"Numéro ou code de secours incorrect.",no_recovery:"Aucun code de secours n'existe pour ce compte. Contactez le service client LOMÉ-LOGEMENTS sur WhatsApp.",bad_password:"Mot de passe trop faible : 8 caractères minimum, évitez 12345678 et votre numéro.",bad_recovery:"Le code de secours doit avoir entre 8 et 20 lettres ou chiffres.",bad_facebook:"Le lien Facebook n'est pas valide (il doit commencer par facebook.com ou fb.com).",session_expired:"Votre session a expiré. Reconnectez-vous.",not_allowed:"Action non autorisée. Contactez le service client LOMÉ-LOGEMENTS sur WhatsApp.",rate_limited:"Trop de demandes. Réessayez plus tard.",not_owner_listing:"Cette annonce n'est pas rattachée à votre compte.",bad_request:"Demande incomplète."};
 var CAT={chambre_salon:"Chambre-Salon",terrain:"Terrain",villa:"Villa",appartement:"Appartement",studio:"Studio",maison:"Maison",commercial:"Local commercial"};
 function esc(t){return String(t==null?"":t).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
@@ -89,7 +89,7 @@ function busy(b,fn){if(b){b.disabled=true;b.dataset.t=b.textContent;b.innerHTML=
 
 /* ---------- connexion ---------- */
 function viewLogin(note,ph){
-  $("#tabs").hidden=true;$("#hOut").hidden=true;$("#hName").textContent="Mon espace privé";
+  $("#tabs").hidden=true;$("#hOut").hidden=true;$("#hPublic").hidden=true;$("#hName").textContent="Mon espace privé";
   $("#app").innerHTML='<h1>Connexion à mon espace</h1><p class="muted">Réservé aux propriétaires, agents et démarcheurs dont le numéro a été confirmé par l\'équipe LOMÉ-LOGEMENTS.</p>'+(note||"")+
   '<div class="card"><label>Numéro WhatsApp ou téléphone</label><input id="lp" inputmode="tel" autocomplete="tel" placeholder="Ex : 90 00 00 00" value="'+esc(ph||"")+'"><label>Mot de passe</label>'+pwField("lw")+
   '<button class="btn pri block" id="lgo" style="margin-top:14px">Se connecter</button><p class="center" style="margin:12px 0 0"><a href="#" id="lforgot">Mot de passe oublié ?</a></p></div>'+
@@ -139,15 +139,15 @@ function loadDash(){
   post("owner_dashboard",{sessionToken:t}).then(function(r){
     if(!(r&&r.ok&&r.owner)){if(!r||r.error!=="session_expired"){$("#app").innerHTML=msg("Connexion au serveur impossible. Votre session reste ouverte.")+'<button class="btn gold block" onclick="location.reload()">Réessayer</button>';return}setTok("");try{localStorage.removeItem(SESSV2)}catch(x){}viewLogin(r&&r.error&&r.error!=="session_expired"?msg(errMsg(r)):"");return}
     S.owner=r.owner;S.listings=r.listings||[];S.subs=r.submissions||[];S.mods=r.modificationRequests||[];syncBundle(r.owner);S.msgs=r.messages||[];S.cnt=r.counts||{};
-    $("#hOut").hidden=false;$("#hName").textContent=(r.owner.fullName||"Mon espace");$("#hSub").textContent=r.owner.verificationStatus==="verifie"?"✔ Compte vérifié":"✔ Numéro confirmé";
+    $("#hOut").hidden=false;$("#hPublic").hidden=false;$("#hName").textContent=(r.owner.fullName||"Mon espace");$("#hSub").textContent=r.owner.verificationStatus==="verifie"?"✔ Compte vérifié":"✔ Numéro confirmé";
     var go=/[?&]guide=1/.test(location.search);if(go)S.tab="guide";
     renderTabs();render()})}
-function renderTabs(){var t=[["ads","📋 Mes annonces"],["guide","📖 Guide"],["sec","🔐 Sécurité"],["prof","👤 Profil"]],el=$("#tabs");el.hidden=false;
+function renderTabs(){var t=[["ads","📋 Mes annonces"],["inbox","💬 Messagerie annonces"],["guide","📖 Guide"],["sec","🔐 Sécurité"],["prof","👤 Profil"]],el=$("#tabs");el.hidden=false;
   el.innerHTML=t.map(function(x){return'<button data-t="'+x[0]+'" class="'+(S.tab===x[0]?"on":"")+'">'+x[1]+"</button>"}).join("");
   el.onclick=function(e){var b=e.target.closest("button");if(!b)return;S.tab=b.dataset.t;S.gp=0;renderTabs();render();window.scrollTo(0,0)}}
-function render(){var f={ads:viewAds,guide:viewGuide,sec:viewSec,prof:viewProf}[S.tab]||viewAds;f();var rc=S.owner&&S.owner.recoveryCodeDisplay,exp=S.owner&&S.owner.recoveryCodeExpiresAt,rootEl=$("#app");if(rc&&exp&&Date.parse(exp)>Date.now()&&rootEl){var bar=document.createElement("div");bar.className="card";bar.style.cssText="border:2px solid #C69214;background:#102b4b;margin-bottom:14px";bar.innerHTML='<h2 style="margin-top:0;color:#f4c84a">🔐 Votre code de secours temporaire</h2><div class="code">'+esc(rc)+'</div><p class="muted">Copiez ou enregistrez ce code maintenant. Expiration dans <b id="recoveryTopClock"></b>.</p><button class="btn gold block" id="copyRecoveryTop">📋 Copier le code de secours</button>';rootEl.prepend(bar);var cp=$("#copyRecoveryTop",bar);if(cp)cp.onclick=function(){navigator.clipboard&&navigator.clipboard.writeText(rc).then(function(){cp.textContent="✅ Code copié"}).catch(function(){alert("Copiez le code affiché manuellement.")})};if(window.__lomeRecoveryTimer)clearInterval(window.__lomeRecoveryTimer);var tick=function(){var ms=Date.parse(exp)-Date.now(),el=$("#recoveryTopClock",bar);if(!el)return;if(ms<=0){el.textContent="expiré";clearInterval(window.__lomeRecoveryTimer);return}el.textContent=Math.floor(ms/60000)+" min "+Math.floor(ms%60000/1000)+" s"};tick();window.__lomeRecoveryTimer=setInterval(tick,1000)}}
+function render(){var f={ads:viewAds,inbox:viewInbox,guide:viewGuide,sec:viewSec,prof:viewProf}[S.tab]||viewAds;f();var rc=S.owner&&S.owner.recoveryCodeDisplay,exp=S.owner&&S.owner.recoveryCodeExpiresAt,rootEl=$("#app");if(rc&&exp&&Date.parse(exp)>Date.now()&&rootEl){var bar=document.createElement("div");bar.className="card";bar.style.cssText="border:2px solid #C69214;background:#102b4b;margin-bottom:14px";bar.innerHTML='<h2 style="margin-top:0;color:#f4c84a">🔐 Votre code de secours temporaire</h2><div class="code">'+esc(rc)+'</div><p class="muted">Copiez ou enregistrez ce code maintenant. Expiration dans <b id="recoveryTopClock"></b>.</p><button class="btn gold block" id="copyRecoveryTop">📋 Copier le code de secours</button>';rootEl.prepend(bar);var cp=$("#copyRecoveryTop",bar);if(cp)cp.onclick=function(){navigator.clipboard&&navigator.clipboard.writeText(rc).then(function(){cp.textContent="✅ Code copié"}).catch(function(){alert("Copiez le code affiché manuellement.")})};if(window.__lomeRecoveryTimer)clearInterval(window.__lomeRecoveryTimer);var tick=function(){var ms=Date.parse(exp)-Date.now(),el=$("#recoveryTopClock",bar);if(!el)return;if(ms<=0){el.textContent="expiré";clearInterval(window.__lomeRecoveryTimer);return}el.textContent=Math.floor(ms/60000)+" min "+Math.floor(ms%60000/1000)+" s"};tick();window.__lomeRecoveryTimer=setInterval(tick,1000)}}
 
-function modOf(id){var st=["pending","authorized","submitted","changes_requested"],x=null;S.mods.forEach(function(m){if(String(m.listingId)===String(id)&&st.indexOf(m.status)>-1)x=m});return x}
+function modOf(id){var st=["pending","authorized","submitted","changes_requested"],a=S.mods.filter(function(m){return String(m.listingId)===String(id)&&st.indexOf(m.status)>-1});a.sort(function(x,y){var p=function(m){return m.status==="authorized"?4:m.status==="submitted"?3:m.status==="changes_requested"?2:1};return p(y)-p(x)||String(y.updatedAt||y.createdAt||"").localeCompare(String(x.updatedAt||x.createdAt||""))});return a[0]||null}
 function items(){
   var out=[],ids={};
   S.listings.forEach(function(l){ids[String(l.id)]=1;var m=modOf(l.id);out.push({kind:"live",id:l.id,p:l,date:l.publishedDate,st:m?"mod":"live",mod:m})});
@@ -195,6 +195,32 @@ function openAd(x){
     $("#ex").onclick=closeSheet;$("#ego").onclick=async function(){var n=JSON.parse(JSON.stringify(o));if(typ==="title")n.title=$("#et").value.trim();else if(typ==="price")n.price=Number($("#ep").value.replace(/\D/g,""));else if(typ==="photos"){var fs=Array.from(( $("#efiles").files)||[]);if(!fs.length){alert("Choisissez au moins une photo.");return}try{var added=await Promise.all(fs.map(function(f){return new Promise(function(ok,no){var rd=new FileReader();rd.onload=function(){ok({url:rd.result,label:f.name})};rd.onerror=no;rd.readAsDataURL(f)})}));n.photos=(n.photos||[]).concat(added)}catch(e){alert("Impossible de lire les photos sélectionnées.");return}}else{n.title=$("#et").value.trim()||o.title;n.price=Number($("#ep").value.replace(/\D/g,""))||o.price;n.description=$("#ed").value}
       busy(this,function(){return post("owner_mod_submit",{sessionToken:tok(),requestId:mod.id,listing:n})}).then(function(r){if(r&&r.ok){closeSheet();loadDash()}else alert(errMsg(r))})}}}
 
+function viewInbox(){
+  var rows=(S.mods||[]).slice();
+  (S.listings||[]).filter(function(l){return l.hidden&&!rows.some(function(m){return String(m.listingId)===String(l.id)&&(m.status==="deleted"||m.status==="delete_pending"||m.status==="delete_refused")})}).forEach(function(l){
+    rows.push({id:"hidden-"+String(l.id),listingId:l.id,status:"deleted",requestType:"delete",message:"Annonce retirée ou masquée par l’équipe LOMÉ-LOGEMENTS.",adminMessage:l.hiddenReason||"Motif non précisé.",createdAt:l.updatedAt||l.publishedDate||"",updatedAt:l.updatedAt||l.publishedDate||"",derived:true});
+  });
+  rows.sort(function(a,b){return String(b.updatedAt||b.createdAt||"").localeCompare(String(a.updatedAt||a.createdAt||""))});
+  var kind=function(m){return m.status==="delete_pending"||m.status==="deleted"||m.status==="delete_refused"||m.requestType==="delete"?"retreat":m.status==="deal_pending"||m.status==="deal_done"||m.status==="deal_refused"?"deal":"mod"};
+  var labels={all:"Tous les messages",mod:"Modifications",retreat:"Retraits",deal:"Biens loués / vendus"};
+  var active=S.inboxFilter||"all",shown=rows.filter(function(m){return active==="all"||kind(m)===active});
+  var h='<h1>💬 Messagerie des annonces</h1><p class="muted">Retrouvez ici tous les échanges liés à vos biens, classés par sujet. Les alertes ne sont plus dispersées dans vos annonces.</p><div class="row" style="flex-wrap:wrap;gap:7px;margin:12px 0">';
+  Object.keys(labels).forEach(function(k){h+='<button class="btn sm '+(active===k?'pri':'')+'" data-inbox-filter="'+k+'">'+labels[k]+' ('+rows.filter(function(m){return k==="all"||kind(m)===k}).length+')</button>'});
+  h+='</div>';
+  if(!shown.length)h+='<div class="card empty"><div class="e">💬</div><h3>Aucun message dans cette catégorie</h3><p class="muted">Les demandes et réponses de l’équipe apparaîtront ici.</p></div>';
+  shown.forEach(function(m){
+    var k=kind(m),kindLabel=k==="retreat"?"Retrait d’annonce":k==="deal"?"Bien loué / vendu":"Modification";
+    var st=({pending:"En attente",authorized:"Autorisation accordée",submitted:"Modification envoyée pour contrôle",changes_requested:"Réponse attendue",approved:"Modification publiée",rejected:"Demande refusée",expired:"Autorisation expirée",delete_pending:"Retrait en attente",deleted:"Annonce retirée",delete_refused:"Retrait refusé",deal_pending:"À confirmer",deal_done:"Confirmé",deal_refused:"Refusé"})[m.status]||m.status;
+    h+='<article class="card"><div class="row" style="align-items:center;flex-wrap:wrap"><b>'+kindLabel+'</b><span class="chip c-info">'+esc(st)+'</span></div><p class="muted">Annonce : '+esc(m.listingId||"—")+' · '+esc(dfr(m.updatedAt||m.createdAt))+'</p><p>'+esc(m.message||"")+'</p>';
+    if(m.adminMessage)h+=msg('<b>Équipe LOMÉ-LOGEMENTS :</b> '+esc(m.adminMessage),"info");
+    if(m.ownerReply)h+=msg('<b>Votre réponse :</b> '+esc(m.ownerReply),"ok");
+    if(!m.derived&&(m.status==="changes_requested"||(m.status==="delete_pending"&&m.adminMessage)))h+='<button class="btn pri block" data-reply="'+esc(m.id)+'">Répondre à l’équipe</button>';
+    h+='</article>';
+  });
+  $("#app").innerHTML=h;
+  $("#app").querySelectorAll("[data-inbox-filter]").forEach(function(b){b.onclick=function(){S.inboxFilter=b.dataset.inboxFilter;viewInbox()}});
+  $("#app").querySelectorAll("[data-reply]").forEach(function(b){b.onclick=function(){var id=b.dataset.reply,txt=prompt("Votre réponse à l’équipe LOMÉ-LOGEMENTS :");if(!txt||txt.trim().length<2)return;busy(b,function(){return post("owner_mod_reply",{sessionToken:tok(),requestId:id,message:txt.trim()})}).then(function(r){if(r&&r.ok)loadDash();else alert(errMsg(r))});};});
+}
 /* ---------- guide ---------- */
 function guide(){var P=Number(S.settings.priceStandardAd||500),F=Number(S.settings.priceFeaturedAd||1000);
  return[
@@ -205,6 +231,7 @@ function guide(){var P=Number(S.settings.priceStandardAd||500),F=Number(S.settin
  ["Modifier un bien","<p>Vous ne pouvez <b>pas</b> modifier une annonce en ligne directement.</p><ol class='steps'><li>Touchez l'annonce, puis <b>« Demander une modification »</b>.</li><li>L'équipe LOMÉ-LOGEMENTS reçoit votre demande tout de suite. Il peut vous poser des questions.</li><li>S'il est d'accord, il vous <b>autorise</b>. Le bouton <b>« Faire ma modification »</b> apparaît.</li><li>Vous envoyez vos changements.</li><li>L'équipe LOMÉ-LOGEMENTS vérifie et approuve : alors seulement, ils deviennent visibles.</li></ol>"],
  ["Mot de passe et code de secours","<ul class='steps'><li>À l'inscription, un <b>code de secours</b> (8 caractères) s'affiche <b>une seule fois</b>. Notez-le.</li><li>Dans l'onglet <b>🔐 Sécurité</b>, vous pouvez créer un nouveau code de secours quand vous voulez.</li><li>Mot de passe oublié ? Utilisez « Mot de passe oublié » avec votre code de secours.</li><li><b>3 erreurs</b> de mot de passe, ou 3 erreurs de code de secours : <b>votre compte est bloqué</b>.</li><li>Compte bloqué, ou plus de mot de passe ni de code ? Écrivez à l'équipe LOMÉ-LOGEMENTS sur WhatsApp. Il vérifie que c'est bien vous, remet votre sécurité à zéro, et vous créez un nouveau mot de passe.</li></ul>"],
  ["Les règles du site","<ul class='steps'><li>Publiez seulement des biens <b>réels et disponibles</b>, avec de <b>vraies photos</b>.</li><li>Un seul numéro WhatsApp : <b>le vôtre</b>.</li><li>Pas de doublon : une annonce par bien.</li><li>Quand un bien est loué ou vendu, <b>prévenez l'équipe LOMÉ-LOGEMENTS</b>.</li><li>Ne demandez jamais d'argent « pour réserver » avant une visite.</li><li>L'équipe LOMÉ-LOGEMENTS peut refuser ou retirer une annonce non conforme.</li></ul>"],
+ ["Messagerie de vos annonces","<p>Ouvrez l'onglet <b>💬 Messagerie annonces</b> pour retrouver vos demandes de modification, les demandes de retrait et les réponses de l'équipe LOMÉ-LOGEMENTS.</p><p>Les échanges sont classés par annonce et par catégorie. Si l'équipe vous pose une question, vous pouvez répondre directement depuis cette messagerie.</p>"],
  ["Besoin d'aide ?","<p>Écrivez à l'équipe LOMÉ-LOGEMENTS sur WhatsApp : il répond aux questions sur vos annonces, vos paiements et votre accès.</p><a class='btn gold block' style='text-decoration:none;text-align:center' target='_blank' rel='noopener' href='"+waLink("Bonjour, j'ai une question sur mon espace LOMÉ-LOGEMENTS.")+"'>Écrire sur WhatsApp</a>"]]}
 function viewGuide(){var G=guide(),i=Math.min(S.gp,G.length-1),p=G[i];
  $("#app").innerHTML='<h1>📖 Guide du Propriétaire / Agent / Démarcheur</h1><div class="dots">'+G.map(function(_,k){return'<i class="'+(k===i?"on":"")+'"></i>'}).join("")+'</div><div class="card"><h2 style="margin-top:0">'+(i+1)+". "+esc(p[0])+"</h2>"+p[1]+'</div><div class="row"><button class="btn" id="gp"'+(i===0?" disabled":"")+'>← Précédent</button><button class="btn pri" id="gn"'+(i===G.length-1?" disabled":"")+'>Suivant →</button></div><p class="center muted">Page '+(i+1)+" sur "+G.length+"</p>";
@@ -239,18 +266,18 @@ function viewProf(note,edit){
 
 /* ---------- démarrage ---------- */
 document.addEventListener("click",function(e){var b=e.target.closest("[data-show]");if(b){var i=document.getElementById(b.dataset.show);i.type=i.type==="password"?"text":"password";b.textContent=i.type==="password"?"Voir":"Cacher"}});
-$("#hOut").onclick=function(){post("owner_logout",{sessionToken:tok()});setTok("");try{localStorage.removeItem(SESSV2)}catch(e){}S.owner=null;viewLogin(msg("Vous êtes déconnecté.","ok"))};
+S.welcomeShown=false;$("#hOut").onclick=function(){S.welcomeShown=false;post("owner_logout",{sessionToken:tok()});setTok("");try{localStorage.removeItem(SESSV2)}catch(e){}S.owner=null;viewLogin(msg("Vous êtes déconnecté.","ok"))};
 /* V44 */
 ST.off=["Retirée du site","c-bad","Votre annonce a été retirée du site par l'équipe LOMÉ-LOGEMENTS."];
 var _items=items,_open=openAd,_ads=viewAds,_prof=viewProf;
-items=function(){return _items().map(function(x){if(x.p.hidden){x.st="off"}return x})};
-viewAds=function(){_ads();var h=S.listings.filter(function(l){return l.hidden}).map(function(l){return msg("⛔ <b>"+esc(l.title)+"</b> a été retirée du site. Motif : "+esc(l.hiddenReason||"non précisé"),"bad")}).join("");$("#app").insertAdjacentHTML("afterbegin",h)};
+items=function(){return _items().map(function(x){if(x.p.hidden){x.st="off";x.mod=null}return x})};
+viewAds=function(){_ads();var n=S.listings.filter(function(l){return l.hidden}).length;if(n)$("#app").insertAdjacentHTML("afterbegin",'<div class="card" style="border-color:var(--line)"><b>💬 Informations sur vos annonces</b><p class="muted" style="margin:6px 0 10px">Vous avez '+n+' annonce(s) retirée(s) ou masquée(s). Retrouvez le motif et les échanges dans votre messagerie des annonces.</p><button class="btn pri block" id="goInbox">Ouvrir la messagerie</button></div>');var go=$("#goInbox");if(go)go.onclick=function(){S.tab="inbox";renderTabs();render();window.scrollTo(0,0)}};
 openAd=function(x){_open(x);var box=$(".sheet .in");if(!box)return;
   if(x.st==="off")box.insertAdjacentHTML("afterbegin",msg("<b>Motif :</b> "+esc(x.p.hiddenReason||""),"bad"));
   var live=x.kind==="live",wait=S.mods.some(function(m){return m.status==="delete_pending"&&String(m.listingId)===String(x.id)});
   var b=document.createElement("button");b.className="btn block";b.style.cssText="margin-top:14px;background:#b91c1c;color:#fff";b.disabled=wait;b.textContent=wait?"Suppression en attente de validation":"Supprimer ce bien";box.appendChild(b);
-  b.onclick=function(){if(!confirm(live?"Envoyer la demande de suppression à LOMÉ-LOGEMENTS ?":"Supprimer ce bien ?"))return;
-    busy(b,function(){return post("owner_delete",{sessionToken:tok(),id:x.id,kind:x.kind})}).then(function(r){if(r&&r.ok){closeSheet();loadDash()}else alert(errMsg(r))})}};
+  b.onclick=function(){var reason=live?(prompt("Indiquez le motif du retrait de ce bien (ex. déjà loué, vendu, annonce à corriger) :")||"").trim():"";if(live&&reason.length<3){alert("Veuillez indiquer un motif (3 caractères minimum).");return}if(!confirm(live?"Envoyer la demande de retrait à LOMÉ-LOGEMENTS ?":"Supprimer ce bien ?"))return;
+    busy(b,function(){return post("owner_delete",{sessionToken:tok(),id:x.id,kind:x.kind,reason:reason})}).then(function(r){if(r&&r.ok){closeSheet();loadDash()}else alert(errMsg(r))})}};
 viewProf=function(n,ed){_prof(n,ed);$("#app").insertAdjacentHTML("beforeend",'<div class="card"><label>Nom complet (utilisé pour vous connecter)</label><input id="fn" value="'+esc(S.owner.fullName||"")+'"><button class="btn gold block" id="fnb" style="margin-top:10px">Enregistrer le nom</button></div>');
   $("#fnb").onclick=function(){var p=Object.assign({},S.owner,{fullName:$("#fn").value.trim()});if(p.fullName.length<3)return;busy(this,function(){return post("owner_profile_save",{sessionToken:tok(),profile:p})}).then(function(r){if(r&&r.ok)loadDash();else alert(errMsg(r))})}};
 var ROLES={proprietaire:"Propriétaire",agent:"Agent immobilier",demarcheur:"Démarcheur"};
@@ -296,7 +323,7 @@ openAd=function(x){_open9(x);var box=$(".sheet .in");if(!box)return;
 var _ads10=viewAds;
 viewAds=function(){_ads10();var v=0,w=0;Object.keys(S.cnt||{}).forEach(function(k){v+=S.cnt[k].v;w+=S.cnt[k].w});$("#app").insertAdjacentHTML("afterbegin",'<div class="card" style="display:flex;text-align:center"><div style="flex:1"><h2>'+v+'</h2>👁 Vues de vos fiches</div><div style="flex:1"><h2>'+w+'</h2>💬 Clics WhatsApp</div></div>')};
 var _ads9=viewAds;
-viewAds=function(){_ads9();$("#app").insertAdjacentHTML("afterbegin",'<div class="wel" style="padding:12px"><p style="margin:0">Bienvenue 👋</p><h1>'+esc(S.owner.fullName||"")+"</h1></div>")};
+viewAds=function(){_ads9();if(!S.welcomeShown){$("#app").insertAdjacentHTML("afterbegin",'<div class="wel" style="padding:12px"><p style="margin:0">Bienvenue 👋</p><h1>'+esc(S.owner.fullName||"")+"</h1></div>");S.welcomeShown=true}};
 fetch(API+"?action=public&t="+Date.now(),{redirect:"follow"}).then(function(r){return r.json()}).then(function(d){S.settings=(d&&(d.siteSettings||d.settings))||{}}).catch(function(){}).then(function(){var q=location.search,nv=/[?&]nouveau=1/.test(q),tel=(q.match(/[?&]tel=(\d+)/)||[])[1]||"";if(!tok()&&nv)viewNewPassword(tel);else if(tok())loadDash();else viewLogin()});
 })();
 </script>
