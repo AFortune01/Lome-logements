@@ -46,6 +46,7 @@ dl.kv{display:grid;grid-template-columns:130px 1fr;gap:8px 10px;margin:0}dl.kv d
 .steps li{margin:6px 0}.dots{display:flex;gap:6px;justify-content:center;margin:10px 0}.dots i{width:8px;height:8px;border-radius:50%;background:var(--line)}.dots i.on{background:var(--gold)}
 a{color:var(--info)}.spin{display:inline-block;width:18px;height:18px;border:3px solid #ffffff55;border-top-color:#fff;border-radius:50%;animation:sp .8s linear infinite;vertical-align:middle}@keyframes sp{to{transform:rotate(360deg)}}
 #app{zoom:1.1}
+.sheet .in{width:100%!important;max-width:100%!important;height:100%!important;max-height:100%!important;border-radius:0!important;margin:0!important;overflow:auto!important}.sheet{padding:0!important}
 </style>
 <style>:root:not([data-mode=dark]){--bg:#f3f6ff;--card:#fff;--card2:#eef2ff;--line:#d5ddf3;--tx:#14213d;--mut:#4f5d7a;--gold2:#8a5a00;color-scheme:light}
 :root:not([data-mode=dark]) body{background:var(--bg);color:var(--tx)}
@@ -183,7 +184,7 @@ function goTab(t){S.tab=t;S.gp=0;history.pushState({t:t},"");renderTabs();render
 function viewHome(){var p=[["pub","➕","Publier un bien"],["ads","📋","Mes annonces ("+items().length+")"],["offre","🎁","Offre gratuite"],["inbox","💬","Messages"],["guide","📖","Guide"],["sec","🔐","Sécurité"],["prof","👤","Profil"]];
   $("#app").innerHTML='<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin-top:12px">'+p.map(function(x){return'<button class="card" data-go="'+x[0]+'" style="font-size:17px;font-weight:800;text-align:center;padding:20px 8px;margin:0;color:inherit"><span style="display:block;font-size:32px">'+x[1]+'</span>'+x[2]+'</button>'}).join("")+'</div>';
   [].forEach.call(document.querySelectorAll("[data-go]"),function(b){b.onclick=function(){var t=b.dataset.go;if(t!=="pub")return goTab(t);goTab("ads");document.getElementById("pub").click()}})}
-window.addEventListener("popstate",function(ev){if(!S.owner)return;S.tab=(ev.state&&ev.state.t)||"home";renderTabs();render()});
+window.addEventListener("popstate",function(ev){if(!S.owner)return;closeSheet();S.tab=(ev.state&&ev.state.t)||"home";renderTabs();render()});
 function viewAds(){
   var it=items(),h='<button class="btn gold big block blink" id="pub">＋ Publier un bien</button>';
   h+='<h2>Mes annonces ('+it.length+')</h2>';
@@ -216,6 +217,17 @@ function openAd(x){
     $("#ex").onclick=closeSheet;$("#ego").onclick=async function(){var n=JSON.parse(JSON.stringify(o));if(typ==="title")n.title=$("#et").value.trim();else if(typ==="price")n.price=Number($("#ep").value.replace(/\D/g,""));else if(typ==="photos"){var fs=Array.from(( $("#efiles").files)||[]);if(!fs.length){alert("Choisissez au moins une photo.");return}try{var added=await Promise.all(fs.map(function(f){return new Promise(function(ok,no){var rd=new FileReader();rd.onload=function(){ok({url:rd.result,label:f.name})};rd.onerror=no;rd.readAsDataURL(f)})}));n.photos=(n.photos||[]).concat(added)}catch(e){alert("Impossible de lire les photos sélectionnées.");return}}else{n.title=$("#et").value.trim()||o.title;n.price=Number($("#ep").value.replace(/\D/g,""))||o.price;n.description=$("#ed").value}
       busy(this,function(){return post("owner_mod_submit",{sessionToken:tok(),requestId:mod.id,listing:n})}).then(function(r){if(r&&r.ok){closeSheet();loadDash()}else alert(errMsg(r))})}}}
 
+var openAdBase=openAd;
+openAd=function(x){openAdBase(x);
+  if(x.kind!=="sub"||(x.st!=="pending"&&x.st!=="pay"))return;
+  var d=document.createElement("div");d.innerHTML='<h3>🎬 Vidéo du bien'+(x.p.videoUrl?' ✔ envoyée':'')+'</h3><p class="muted">MP4, 15 à 30 secondes, 8 Mo maximum. Filmez en 720p.</p><input type="file" accept="video/mp4"><p></p>';
+  $(".sheet .in").appendChild(d);var inp=d.querySelector("input"),info=d.querySelector("p+input+p");
+  inp.onchange=function(){var f=inp.files[0];if(!f)return;
+    if(f.type!=="video/mp4"){info.textContent="Format refusé : choisissez une vidéo MP4.";return}
+    if(f.size>8388608){info.textContent="Vidéo trop lourde (8 Mo maximum). Filmez moins longtemps ou en 720p.";return}
+    var r=new FileReader();inp.disabled=true;info.textContent="⏳ Envoi en cours, ne fermez pas la page…";
+    r.onload=function(){post("owner_video",{sessionToken:tok(),id:x.id,data:r.result.split(",")[1]}).then(function(a){inp.disabled=false;if(a&&a.ok){x.p.videoUrl="ok";info.textContent="✅ Vidéo envoyée."}else info.textContent="❌ Envoi impossible. Réessayez."},function(){inp.disabled=false;info.textContent="❌ Pas de connexion. Réessayez."})};
+    r.readAsDataURL(f)}};
 function viewInbox(){
   var rows=(S.mods||[]).slice();
   (S.listings||[]).filter(function(l){return l.hidden&&!rows.some(function(m){return String(m.listingId)===String(l.id)&&(m.status==="deleted"||m.status==="delete_pending"||m.status==="delete_refused")})}).forEach(function(l){
