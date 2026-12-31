@@ -47,6 +47,7 @@ dl.kv{display:grid;grid-template-columns:130px 1fr;gap:8px 10px;margin:0}dl.kv d
 a{color:var(--info)}.spin{display:inline-block;width:18px;height:18px;border:3px solid #ffffff55;border-top-color:#fff;border-radius:50%;animation:sp .8s linear infinite;vertical-align:middle}@keyframes sp{to{transform:rotate(360deg)}}
 #app{zoom:1.1}
 .sheet .in{width:100%!important;max-width:100%!important;height:100%!important;max-height:100%!important;border-radius:0!important;margin:0!important;overflow:auto!important}.sheet{padding:0!important}
+#tabs{flex-wrap:wrap!important;overflow:visible!important}
 </style>
 <style>:root:not([data-mode=dark]){--bg:#f3f6ff;--card:#fff;--card2:#eef2ff;--line:#d5ddf3;--tx:#14213d;--mut:#4f5d7a;--gold2:#8a5a00;color-scheme:light}
 :root:not([data-mode=dark]) body{background:var(--bg);color:var(--tx)}
@@ -181,9 +182,9 @@ function offer(){var p=S.owner&&S.owner.promo;if(!p||p.ended)return"";
   return'<div class="card" style="margin-top:12px;border:2px solid #C69214"><h3>🎁 Offre de lancement</h3><p><b>'+p.left+' annonce(s) gratuite(s) à utiliser ce mois-ci</b><br><span class="muted">'+(p.started?'Mois '+p.month+' sur 3 · plus que '+p.daysLeft+' jour(s)':'Les 3 mois commencent à votre première annonce mise en ligne.')+'</span></p>'+(wait?'<p><b>Votre annonce est en cours de vérification. Vos trois mois gratuits ne commenceront qu’après validation et mise en ligne.</b></p>':'')+'<p><b>⏳ Publiez vite ! Vous avez 3 annonces gratuites par mois. Celles que vous n’utilisez pas ne sont PAS reportées au mois suivant : elles sont perdues.</b></p></div>'}
 function viewOffre(){$("#app").innerHTML=offer()||'<div class="card"><h3>🎁 Offre de lancement</h3><p>Votre offre gratuite est terminée.</p></div>'}
 function goTab(t){S.tab=t;S.gp=0;history.pushState({t:t},"");renderTabs();render();window.scrollTo(0,0)}
-function viewHome(){var p=[["pub","➕","Publier un bien"],["ads","📋","Mes annonces ("+items().length+")"],["offre","🎁","Offre gratuite"],["inbox","💬","Messages"],["guide","📖","Guide"],["sec","🔐","Sécurité"],["prof","👤","Profil"]];
-  $("#app").innerHTML='<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin-top:12px">'+p.map(function(x){return'<button class="card" data-go="'+x[0]+'" style="font-size:17px;font-weight:800;text-align:center;padding:20px 8px;margin:0;color:inherit"><span style="display:block;font-size:32px">'+x[1]+'</span>'+x[2]+'</button>'}).join("")+'</div>';
-  [].forEach.call(document.querySelectorAll("[data-go]"),function(b){b.onclick=function(){var t=b.dataset.go;if(t!=="pub")return goTab(t);goTab("ads");document.getElementById("pub").click()}})}
+function viewHome(){var it=items(),n=function(f){return it.filter(f).length};
+  var k=[["Annonces en ligne",n(function(x){return x.st==="live"||x.st==="mod"})],["En attente",n(function(x){return x.st==="pending"||x.st==="pay"})],["Refusées",n(function(x){return x.st==="rejected"})],["Messages",(S.msgs||[]).length]];
+  $("#app").innerHTML='<div class="card" style="margin-top:12px"><h2 style="margin:0 0 8px">Tableau de bord</h2>'+k.map(function(x){return'<p style="display:flex;justify-content:space-between;font-size:18px"><span>'+x[0]+'</span><b>'+x[1]+'</b></p>'}).join("")+'</div>'}
 window.addEventListener("popstate",function(ev){if(!S.owner)return;closeSheet();S.tab=(ev.state&&ev.state.t)||"home";renderTabs();render()});
 function viewAds(){
   var it=items(),h='<button class="btn gold big block blink" id="pub">＋ Publier un bien</button>';
