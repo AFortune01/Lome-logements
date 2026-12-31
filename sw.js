@@ -134,8 +134,8 @@ define(['./workbox-7e5eb42b'], (function (workbox) { 'use strict';
     "revision": "1a8cc07008708354249e0b9ac5734eac"
   }, {
     "url": "index.html",
-    "revision": "d99cd14199b599dda6dda8d96bc26939"
-  }, {
+    "revision": "fed161702f27a93f43e7854caa7c0f4f"
+  },{url:"conseils.js",revision:"9a6b8656a31a7ae05169f8ed49e2da5e"},{url:"contacts.js",revision:"b5564b8e879acad5d53d8bbc1e7edb91"}, {
     "url": "index-LLP34.css",
     "revision": "2d847606a809b3d19f8b3e93933dcb22"
   }, {
@@ -170,12 +170,39 @@ define(['./workbox-7e5eb42b'], (function (workbox) { 'use strict';
     "revision": "740bcf1e48fdf438e7e8678fbf5a8cd7"
   }, {
     "url": "sitemap.xml",
-    "revision": "4d3db3b957c16ad8f229ecfed66d7921"
+    "revision": "6ddd9c2abbc5b21a7aa58f16ce08ab23"
   }, {
     "url": "manifest.webmanifest",
-    "revision": "80a41aaed025a4f3aa6aae858cf3c51d"
+    "revision": "c89cc1c102fbb73d58ef07856bc046f7"
+  }, {
+    "url": "location-appartement-lome.html",
+      "revision": "018be66a6bd52f7c78124fb5b5fc8682"
+    },
+    {
+      "url": "maison-a-louer-lome.html",
+      "revision": "60415d638b152f4b2ea170b92107fff0"
+    },
+    {
+      "url": "studio-a-louer-lome.html",
+      "revision": "a5975aea3afbcc065531b87abdc591f0"
+    },
+    {
+      "url": "villa-a-louer-lome.html",
+      "revision": "4275a4f5807213ce3f04334b0882e061"
+    },
+    {
+      "url": "terrain-a-vendre-lome.html",
+      "revision": "370919d161706e82150d4f3b64e7df1c"
+    },
+    {
+      "url": "maison-a-vendre-lome.html",
+      "revision": "2d03c6db4b3aa18acf7eef061f0b2f53"
+    },
+    {
+      "url": "location-logement-lome.html",
+      "revision": "1ec2b83ddda5dfef6da1516a74420487"
   }], {});
   workbox.cleanupOutdatedCaches();
-  workbox.registerRoute(new workbox.NavigationRoute(workbox.createHandlerBoundToURL("index.html"), {denylist: [/^\/(a-propos|faq|guide-locataire|guide-agent|contact|conditions|confidentialite|suppression-donnees|espace-pro)(\.html)?$/]}));
+  workbox.registerRoute(new workbox.NavigationRoute(workbox.createHandlerBoundToURL("index.html"), {denylist: [/^\/(a-propos|faq|guide-locataire|guide-agent|contact|conditions|confidentialite|suppression-donnees|espace-pro|location-appartement-lome|maison-a-louer-lome|studio-a-louer-lome|villa-a-louer-lome|terrain-a-vendre-lome|maison-a-vendre-lome|location-logement-lome)(\.html)?$/]}));
 
 }));
