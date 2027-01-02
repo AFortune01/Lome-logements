@@ -46,8 +46,6 @@ dl.kv{display:grid;grid-template-columns:130px 1fr;gap:8px 10px;margin:0}dl.kv d
 .steps li{margin:6px 0}.dots{display:flex;gap:6px;justify-content:center;margin:10px 0}.dots i{width:8px;height:8px;border-radius:50%;background:var(--line)}.dots i.on{background:var(--gold)}
 a{color:var(--info)}.spin{display:inline-block;width:18px;height:18px;border:3px solid #ffffff55;border-top-color:#fff;border-radius:50%;animation:sp .8s linear infinite;vertical-align:middle}@keyframes sp{to{transform:rotate(360deg)}}
 #app{zoom:1.1}
-.sheet .in{width:100%!important;max-width:100%!important;height:100%!important;max-height:100%!important;border-radius:0!important;margin:0!important;overflow:auto!important}.sheet{padding:0!important}
-#tabs{flex-wrap:wrap!important;overflow:visible!important}
 </style>
 <style>:root:not([data-mode=dark]){--bg:#f3f6ff;--card:#fff;--card2:#eef2ff;--line:#d5ddf3;--tx:#14213d;--mut:#4f5d7a;--gold2:#8a5a00;color-scheme:light}
 :root:not([data-mode=dark]) body{background:var(--bg);color:var(--tx)}
@@ -141,7 +139,7 @@ function loadDash(){
   var t=tok();if(!t){viewLogin();return}
   post("owner_dashboard",{sessionToken:t}).then(function(r){
     if(!(r&&r.ok&&r.owner)){if(!r||r.error!=="session_expired"){$("#app").innerHTML=msg("Connexion au serveur impossible. Votre session reste ouverte.")+'<button class="btn gold block" onclick="location.reload()">Réessayer</button>';return}setTok("");try{localStorage.removeItem(SESSV2)}catch(x){}viewLogin(r&&r.error&&r.error!=="session_expired"?msg(errMsg(r)):"");return}
-    S.owner=r.owner;document.documentElement.style.setProperty('--gold',/^#[0-9a-f]{6}$/i.test(r.owner.ownerThemeColor||'')?r.owner.ownerThemeColor:'#C69214');S.listings=r.listings||[];S.subs=r.submissions||[];S.mods=r.modificationRequests||[];syncBundle(r.owner);S.msgs=r.messages||[];S.cnt=r.counts||{};
+    S.owner=r.owner;S.listings=r.listings||[];S.subs=r.submissions||[];S.mods=r.modificationRequests||[];syncBundle(r.owner);S.msgs=r.messages||[];S.cnt=r.counts||{};
     $("#hOut").hidden=false;$("#hPublic").hidden=false;$("#hName").textContent=(r.owner.fullName||"Mon espace");$("#hSub").textContent=r.owner.verificationStatus==="verifie"?"✔ Compte vérifié":"✔ Numéro confirmé";
     var go=/[?&]guide=1/.test(location.search);if(go)S.tab="guide";
     renderTabs();render()})}
@@ -182,10 +180,10 @@ function offer(){var p=S.owner&&S.owner.promo;if(!p||p.ended)return"";
   return'<div class="card" style="margin-top:12px;border:2px solid #C69214"><h3>🎁 Offre de lancement</h3><p><b>'+p.left+' annonce(s) gratuite(s) à utiliser ce mois-ci</b><br><span class="muted">'+(p.started?'Mois '+p.month+' sur 3 · plus que '+p.daysLeft+' jour(s)':'Les 3 mois commencent à votre première annonce mise en ligne.')+'</span></p>'+(wait?'<p><b>Votre annonce est en cours de vérification. Vos trois mois gratuits ne commenceront qu’après validation et mise en ligne.</b></p>':'')+'<p><b>⏳ Publiez vite ! Vous avez 3 annonces gratuites par mois. Celles que vous n’utilisez pas ne sont PAS reportées au mois suivant : elles sont perdues.</b></p></div>'}
 function viewOffre(){$("#app").innerHTML=offer()||'<div class="card"><h3>🎁 Offre de lancement</h3><p>Votre offre gratuite est terminée.</p></div>'}
 function goTab(t){S.tab=t;S.gp=0;history.pushState({t:t},"");renderTabs();render();window.scrollTo(0,0)}
-function viewHome(){var it=items(),n=function(f){return it.filter(f).length};
-  var k=[["Annonces en ligne",n(function(x){return x.st==="live"||x.st==="mod"})],["En attente",n(function(x){return x.st==="pending"||x.st==="pay"})],["Refusées",n(function(x){return x.st==="rejected"})],["Messages",(S.msgs||[]).length]];
-  $("#app").innerHTML='<div class="card" style="margin-top:12px"><h2 style="margin:0 0 8px">Tableau de bord</h2>'+k.map(function(x){return'<p style="display:flex;justify-content:space-between;font-size:18px"><span>'+x[0]+'</span><b>'+x[1]+'</b></p>'}).join("")+'</div>'}
-window.addEventListener("popstate",function(ev){if(!S.owner)return;closeSheet();S.tab=(ev.state&&ev.state.t)||"home";renderTabs();render()});
+function viewHome(){var p=[["pub","➕","Publier un bien"],["ads","📋","Mes annonces ("+items().length+")"],["offre","🎁","Offre gratuite"],["inbox","💬","Messages"],["guide","📖","Guide"],["sec","🔐","Sécurité"],["prof","👤","Profil"]];
+  $("#app").innerHTML='<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin-top:12px">'+p.map(function(x){return'<button class="card" data-go="'+x[0]+'" style="font-size:17px;font-weight:800;text-align:center;padding:20px 8px;margin:0;color:inherit"><span style="display:block;font-size:32px">'+x[1]+'</span>'+x[2]+'</button>'}).join("")+'</div>';
+  [].forEach.call(document.querySelectorAll("[data-go]"),function(b){b.onclick=function(){var t=b.dataset.go;if(t!=="pub")return goTab(t);goTab("ads");document.getElementById("pub").click()}})}
+window.addEventListener("popstate",function(ev){if(!S.owner)return;S.tab=(ev.state&&ev.state.t)||"home";renderTabs();render()});
 function viewAds(){
   var it=items(),h='<button class="btn gold big block blink" id="pub">＋ Publier un bien</button>';
   h+='<h2>Mes annonces ('+it.length+')</h2>';
@@ -218,17 +216,6 @@ function openAd(x){
     $("#ex").onclick=closeSheet;$("#ego").onclick=async function(){var n=JSON.parse(JSON.stringify(o));if(typ==="title")n.title=$("#et").value.trim();else if(typ==="price")n.price=Number($("#ep").value.replace(/\D/g,""));else if(typ==="photos"){var fs=Array.from(( $("#efiles").files)||[]);if(!fs.length){alert("Choisissez au moins une photo.");return}try{var added=await Promise.all(fs.map(function(f){return new Promise(function(ok,no){var rd=new FileReader();rd.onload=function(){ok({url:rd.result,label:f.name})};rd.onerror=no;rd.readAsDataURL(f)})}));n.photos=(n.photos||[]).concat(added)}catch(e){alert("Impossible de lire les photos sélectionnées.");return}}else{n.title=$("#et").value.trim()||o.title;n.price=Number($("#ep").value.replace(/\D/g,""))||o.price;n.description=$("#ed").value}
       busy(this,function(){return post("owner_mod_submit",{sessionToken:tok(),requestId:mod.id,listing:n})}).then(function(r){if(r&&r.ok){closeSheet();loadDash()}else alert(errMsg(r))})}}}
 
-var openAdBase=openAd;
-openAd=function(x){openAdBase(x);
-  if(x.kind!=="sub"||(x.st!=="pending"&&x.st!=="pay"))return;
-  var d=document.createElement("div");d.innerHTML='<h3>🎬 Vidéo du bien'+(x.p.videoUrl?' ✔ envoyée':'')+'</h3><p class="muted">MP4, 15 à 30 secondes, 8 Mo maximum. Filmez en 720p.</p><input type="file" accept="video/mp4"><p></p>';
-  $(".sheet .in").appendChild(d);var inp=d.querySelector("input"),info=d.querySelector("p+input+p");
-  inp.onchange=function(){var f=inp.files[0];if(!f)return;
-    if(f.type!=="video/mp4"){info.textContent="Format refusé : choisissez une vidéo MP4.";return}
-    if(f.size>8388608){info.textContent="Vidéo trop lourde (8 Mo maximum). Filmez moins longtemps ou en 720p.";return}
-    var r=new FileReader();inp.disabled=true;info.textContent="⏳ Envoi en cours, ne fermez pas la page…";
-    r.onload=function(){post("owner_video",{sessionToken:tok(),id:x.id,data:r.result.split(",")[1]}).then(function(a){inp.disabled=false;if(a&&a.ok){x.p.videoUrl="ok";info.textContent="✅ Vidéo envoyée."}else info.textContent="❌ Envoi impossible. Réessayez."},function(){inp.disabled=false;info.textContent="❌ Pas de connexion. Réessayez."})};
-    r.readAsDataURL(f)}};
 function viewInbox(){
   var rows=(S.mods||[]).slice();
   (S.listings||[]).filter(function(l){return l.hidden&&!rows.some(function(m){return String(m.listingId)===String(l.id)&&(m.status==="deleted"||m.status==="delete_pending"||m.status==="delete_refused")})}).forEach(function(l){
@@ -285,8 +272,8 @@ function viewSec(note){
 function viewProf(note,edit){
  var o=S.owner,last=S.subs.length?S.subs[S.subs.length-1]:null,lp=(last&&last.property)||{};
  var rows=[["Nom",o.fullName],["Prénom",o.firstName],["Nom de famille",o.lastName],["Agence",o.agencyName],["Téléphone",o.phone?"+228 "+o.phone:""],["WhatsApp",o.whatsApp?"+"+o.whatsApp:""],["Quartier",o.neighborhood],["Email",o.email],["Lien Facebook",o.facebook],["À propos",o.about],["Compte",o.verificationStatus==="verifie"?"Vérifié ✔":"Numéro confirmé ✔"],["Inscrit le",dfr(o.registeredAt)]];
- var h='<h1>👤 Mon profil</h1>'+(note||"")+'<p class="muted">Ces informations sont visibles <b>uniquement dans votre espace privé</b>.</p><div class="card">'+(o.profilePhoto?'<img src="'+esc(o.profilePhoto)+'" alt="Ma photo de profil" style="width:92px;height:92px;object-fit:cover;border-radius:50%;border:3px solid '+esc(o.ownerThemeColor||'#0B3B70')+';margin-bottom:12px">':'')+'<dl class="kv">'+rows.filter(function(r){return r[1]}).map(function(r){return"<dt>"+r[0]+"</dt><dd>"+(r[0]==="Lien Facebook"?'<a target="_blank" rel="noopener" href="'+esc(/^https?:/i.test(r[1])?r[1]:"https://"+r[1])+'">'+esc(r[1])+"</a>":esc(r[1]))+"</dd>"}).join("")+'</dl></div>';
- if(edit)h+='<div class="card"><h3 style="margin-top:0">Compléter mes informations</h3><label>Photo de profil</label><input id="pphoto" type="file" accept="image/*"><small class="muted">Photo visible dans votre profil privé et dans la fiche de votre compte côté administration.</small><label>Couleur de mon espace privé</label><input id="pcolor" type="color" value="'+esc(/^#[0-9a-f]{6}$/i.test(o.ownerThemeColor||'')?o.ownerThemeColor:'#0B3B70')+'" style="width:100%;height:44px"><label>Nom de l\'agence</label><input id="pa" value="'+esc(o.agencyName||"")+'"><label>Quartier principal</label><input id="pn" value="'+esc(o.neighborhood||"")+'"><label>Lien Facebook</label><input id="pf" inputmode="url" placeholder="https://facebook.com/votre-page" value="'+esc(o.facebook||"")+'"><label>Email</label><input id="pe" inputmode="email" value="'+esc(o.email||"")+'"><label>À propos de moi</label><textarea id="pb" maxlength="300">'+esc(o.about||"")+'</textarea><div class="row" style="margin-top:12px"><button class="btn gold" id="psv">Enregistrer</button><button class="btn" id="pcx">Annuler</button></div></div>';
+ var h='<h1>👤 Mon profil</h1>'+(note||"")+'<p class="muted">Ces informations sont visibles <b>uniquement dans votre espace privé</b>.</p><div class="card"><dl class="kv">'+rows.filter(function(r){return r[1]}).map(function(r){return"<dt>"+r[0]+"</dt><dd>"+(r[0]==="Lien Facebook"?'<a target="_blank" rel="noopener" href="'+esc(/^https?:/i.test(r[1])?r[1]:"https://"+r[1])+'">'+esc(r[1])+"</a>":esc(r[1]))+"</dd>"}).join("")+'</dl></div>';
+ if(edit)h+='<div class="card"><h3 style="margin-top:0">Compléter mes informations</h3><label>Nom de l\'agence</label><input id="pa" value="'+esc(o.agencyName||"")+'"><label>Quartier principal</label><input id="pn" value="'+esc(o.neighborhood||"")+'"><label>Lien Facebook</label><input id="pf" inputmode="url" placeholder="https://facebook.com/votre-page" value="'+esc(o.facebook||"")+'"><label>Email</label><input id="pe" inputmode="email" value="'+esc(o.email||"")+'"><label>À propos de moi</label><textarea id="pb" maxlength="300">'+esc(o.about||"")+'</textarea><div class="row" style="margin-top:12px"><button class="btn gold" id="psv">Enregistrer</button><button class="btn" id="pcx">Annuler</button></div></div>';
  else h+='<button class="btn block" id="ped">✏️ Compléter mon profil (Facebook, email…)</button>';
  var it=items();h+='<h2>Informations sur mes biens ('+it.length+')</h2>';
  if(!it.length)h+='<div class="card muted">Aucun bien pour le moment.</div>';
@@ -295,12 +282,12 @@ function viewProf(note,edit){
   if(extra.length)h+='<h2>Autres informations remplies</h2><div class="card"><dl class="kv">'+extra.map(function(r){return"<dt>"+r[0]+"</dt><dd>"+esc(r[1])+"</dd>"}).join("")+"</dl></div>"}
  $("#app").innerHTML=h;
  var e=$("#ped");if(e)e.onclick=function(){viewProf("",true)};var c=$("#pcx");if(c)c.onclick=function(){viewProf()};
- var sv=$("#psv");if(sv)sv.onclick=function(){var file=$("#pphoto").files[0],photoPromise=file?shrink(file):Promise.resolve("");photoPromise.then(function(photo){return busy(sv,function(){return post("owner_profile_save",{sessionToken:tok(),profile:{agencyName:$("#pa").value,neighborhood:$("#pn").value,facebook:$("#pf").value,email:$("#pe").value,about:$("#pb").value,ownerThemeColor:$("#pcolor").value,profilePhoto:photo||undefined}})})}).then(function(r){
+ var sv=$("#psv");if(sv)sv.onclick=function(){busy(this,function(){return post("owner_profile_save",{sessionToken:tok(),profile:{agencyName:$("#pa").value,neighborhood:$("#pn").value,facebook:$("#pf").value,email:$("#pe").value,about:$("#pb").value}})}).then(function(r){
    if(r&&r.ok&&r.owner){S.owner=r.owner;syncBundle(r.owner);viewProf(msg("Profil enregistré ✅","ok"))}else viewProf(msg(errMsg(r)),true)})}}
 
 /* ---------- démarrage ---------- */
 document.addEventListener("click",function(e){var b=e.target.closest("[data-show]");if(b){var i=document.getElementById(b.dataset.show);i.type=i.type==="password"?"text":"password";b.textContent=i.type==="password"?"Voir":"Cacher"}});
-S.welcomeShown=false;$("#hOut").onclick=function(){S.welcomeShown=false;post("owner_logout",{sessionToken:tok()});setTok("");try{localStorage.removeItem(SESSV2);localStorage.removeItem(LISTV2);localStorage.removeItem("lome_current_owner");sessionStorage.clear()}catch(e){}S.owner=null;S.listings=[];S.subs=[];S.mods=[];S.msgs=[];document.documentElement.style.removeProperty('--gold');viewLogin(msg("Vous êtes déconnecté.","ok"))};
+S.welcomeShown=false;$("#hOut").onclick=function(){S.welcomeShown=false;post("owner_logout",{sessionToken:tok()});setTok("");try{localStorage.removeItem(SESSV2)}catch(e){}S.owner=null;viewLogin(msg("Vous êtes déconnecté.","ok"))};
 /* V44 */
 ST.off=["Retirée du site","c-bad","Votre annonce a été retirée du site par l'équipe LOMÉ-LOGEMENTS."];
 var _items=items,_open=openAd,_ads=viewAds,_prof=viewProf;
